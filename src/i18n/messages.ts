@@ -44,7 +44,7 @@ const en: Messages = {
   "topicTitle.detection": "Image Detection",
   "topicTitle.synthesis": "Image Synthesis",
   "topicTitle.report-generation": "LLM — Report Generation",
-  "topicTitle.vlm": "VLM",
+  "topicTitle.vlm": "VLM Image–Text Alignment",
   "topicTitle.risk-prediction": "Risk Prediction",
   "topicTitle.reader-study": "Reader Study",
 };
@@ -76,7 +76,7 @@ const ko: Messages = {
   "topicTitle.detection": "객체 검출",
   "topicTitle.synthesis": "영상 합성",
   "topicTitle.report-generation": "LLM 리포트 생성",
-  "topicTitle.vlm": "VLM",
+  "topicTitle.vlm": "VLM 영상–텍스트 정렬",
   "topicTitle.risk-prediction": "위험 예측",
   "topicTitle.reader-study": "판독자 연구",
 };

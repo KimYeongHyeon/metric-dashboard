@@ -139,6 +139,30 @@ const METRIC_MEANINGS: Record<string, Record<Lang, string>> = {
     ko: "없는 소견 생성, 소견 누락, assertion 뒤집힘의 개수",
     en: "Counts false findings, omissions, and assertion flips",
   },
+  vlmRecallAt1: {
+    ko: "첫 번째 순위 안에서 회수한 관련 영상 비율",
+    en: "Fraction of relevant images retrieved within the first rank",
+  },
+  vlmRecallAt3: {
+    ko: "상위 3개 안에 관련 영상이 있는지",
+    en: "Whether a relevant item appears in the top three",
+  },
+  vlmMrr: {
+    ko: "첫 관련 영상 순위의 역수",
+    en: "Reciprocal rank of the first relevant item",
+  },
+  vlmAveragePrecision: {
+    ko: "관련 영상이 나타날 때마다의 precision 평균",
+    en: "Mean precision at each relevant-item rank",
+  },
+  vlmNdcgAt3: {
+    ko: "상위 3개에서 relevance 등급을 반영한 순위 품질",
+    en: "Graded relevance ordering within the top three",
+  },
+  vlmClipScore: {
+    ko: "첫 영상과 query embedding의 코사인 유사도 기반 점수",
+    en: "Cosine-similarity score for the top image and query embeddings",
+  },
 };
 
 /**

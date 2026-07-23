@@ -63,6 +63,13 @@ import {
   ReportSrrBertF1Figure,
   ReportTemporalF1Figure,
 } from "./ReportGenerationFigures";
+import {
+  VlmClipScoreFigure,
+  VlmMapFigure,
+  VlmMrrFigure,
+  VlmNdcgFigure,
+  VlmRecallFigure,
+} from "./VlmFigures";
 
 interface MetricFigureProps {
   /** Figure key from the contract; unknown/undefined renders nothing. */
@@ -118,6 +125,11 @@ const FIGURES: Record<string, ComponentType> = {
   "report-crimson": ReportCrimsonFigure,
   "report-llm-evaluator": ReportLlmEvaluatorFigure,
   "report-clinical-acceptance": ReportClinicalAcceptanceFigure,
+  "vlm-recall-at-k": VlmRecallFigure,
+  "vlm-mrr": VlmMrrFigure,
+  "vlm-map": VlmMapFigure,
+  "vlm-ndcg": VlmNdcgFigure,
+  "vlm-clipscore": VlmClipScoreFigure,
 };
 
 const L = {

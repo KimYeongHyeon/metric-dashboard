@@ -162,6 +162,27 @@ const tableStyle: React.CSSProperties = {
   color: "var(--c-text)",
 };
 
+const RESPONSIVE_CSS = `
+@media (max-width: 600px) {
+  .metric-table-relative {
+    table-layout: fixed;
+  }
+  .metric-table-relative .metric-table-metric {
+    padding: var(--space-2) !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+  .metric-table-relative .metric-table-value {
+    width: calc(var(--space-6) * 2 + var(--space-2));
+    padding: var(--space-2) var(--space-1) !important;
+  }
+  .metric-table-relative .metric-table-chip {
+    margin-left: var(--space-1) !important;
+    padding-inline: var(--space-1) !important;
+  }
+}
+`;
+
 const headCellBase: React.CSSProperties = {
   textAlign: "left",
   padding: "var(--space-2) var(--space-3)",
@@ -341,17 +362,18 @@ export function MetricTable({
 
   return (
     <div>
+      <style>{RESPONSIVE_CSS}</style>
       <div style={{ overflowX: "auto" }}>
-      <table style={tableStyle}>
+      <table className={showRelativeCue ? "metric-table-relative" : undefined} style={tableStyle}>
         <thead>
           <tr>
-            <th scope="col" style={headCell}>
+            <th className="metric-table-metric" scope="col" style={headCell}>
               {t.metric}
             </th>
-            <th scope="col" style={valueHead("var(--c-pred-a-text)")}>
+            <th className="metric-table-value" scope="col" style={valueHead("var(--c-pred-a-text)")}>
               A
             </th>
-            <th scope="col" style={valueHead("var(--c-pred-b-text)")}>
+            <th className="metric-table-value" scope="col" style={valueHead("var(--c-pred-b-text)")}>
               B
             </th>
           </tr>
@@ -370,7 +392,7 @@ export function MetricTable({
                   borderLeft: flagged ? "3px solid var(--c-warn)" : "3px solid transparent",
                 }}
               >
-                <th scope="row" style={metricCell}>
+                <th className="metric-table-metric" scope="row" style={metricCell}>
                   {localizedMetricLabel(row.key, row.label, lang)}
                   <span
                     style={directionStyle}
@@ -390,10 +412,10 @@ export function MetricTable({
                       <span aria-hidden="true">{WARN_GLYPH}</span>
                     </span>
                   )}
-                  {cue && <span style={chipStyle(cue.color)}>{cue.label}</span>}
+                  {cue && <span className="metric-table-chip" style={chipStyle(cue.color)}>{cue.label}</span>}
                   {meaning && !compact && <div style={meaningStyle}>{meaning}</div>}
                 </th>
-                <td style={valueCellStyle("A", rowWinner, flagged, compact)}>
+                <td className="metric-table-value" style={valueCellStyle("A", rowWinner, flagged, compact)}>
                   {showBars ? (
                     <ValueWithBar
                       value={row.a}
@@ -405,7 +427,7 @@ export function MetricTable({
                     <AnimatedMetric value={row.a} unit={row.unit} decimals={DECIMALS} size="sm" />
                   )}
                 </td>
-                <td style={valueCellStyle("B", rowWinner, flagged, compact)}>
+                <td className="metric-table-value" style={valueCellStyle("B", rowWinner, flagged, compact)}>
                   {showBars ? (
                     <ValueWithBar
                       value={row.b}

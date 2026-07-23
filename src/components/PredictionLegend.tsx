@@ -122,7 +122,12 @@ export function PredictionLegend({ gtLabel, a, b }: PredictionLegendProps) {
   return (
     <div style={legendStyle}>
       <Chip color="var(--c-gt)" textColor="var(--c-gt-text)" name={gtLabel ?? t.gt} />
-      <Chip color="var(--c-pred-a)" name={a.name} role={a.role} />
+      <Chip
+        color="var(--c-pred-a)"
+        textColor="var(--c-pred-a-text)"
+        name={a.name}
+        role={a.role}
+      />
       <Chip
         color="var(--c-pred-b)"
         textColor="var(--c-pred-b-text)"

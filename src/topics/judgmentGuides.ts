@@ -622,6 +622,68 @@ export const METRIC_JUDGMENT_GUIDES: Readonly<
       },
     },
   },
+  vlm: {
+    "recall-at-k": {
+      ko: {
+        trustWhen: "관련 영상을 상위 K개 안에서 한 번이라도 회수하는지가 핵심일 때 유용하다.",
+        doubtWhen: "첫 관련 항목의 정확한 위치와 K 밖의 관련 항목은 구분하지 않는다.",
+        tryThis: "여러 K를 함께 보고 MRR과 AP로 상위 위치와 전체 회수 순서를 확인하라.",
+      },
+      en: {
+        trustWhen: "Informative when retrieving at least one relevant image within the top K matters.",
+        doubtWhen: "Blind to the exact first-hit position and relevant items outside K.",
+        tryThis: "Report several K values and pair them with MRR and AP for rank detail.",
+      },
+    },
+    mrr: {
+      ko: {
+        trustWhen: "첫 관련 항목을 얼마나 앞에 배치하는지가 사용자 경험을 좌우할 때 유용하다.",
+        doubtWhen: "두 번째 이후 관련 항목의 순서는 계산에 들어가지 않는다.",
+        tryThis: "AP와 nDCG를 함께 보고 첫 적중 뒤의 coverage와 등급 순서를 확인하라.",
+      },
+      en: {
+        trustWhen: "Informative when the position of the first relevant item drives the workflow.",
+        doubtWhen: "Blind to every relevant item after the first hit.",
+        tryThis: "Pair it with AP and nDCG to inspect coverage and graded ordering after the first hit.",
+      },
+    },
+    map: {
+      ko: {
+        trustWhen: "여러 관련 항목이 검색 목록 전반에서 얼마나 일찍 회수되는지 볼 때 유용하다.",
+        doubtWhen: "관련성의 강도가 여러 단계여도 보통 이진 relevance로 접어 계산한다.",
+        tryThis: "질의별 AP 분포와 nDCG를 함께 확인해 어려운 질의와 등급 정보를 분리하라.",
+      },
+      en: {
+        trustWhen: "Informative when several relevant items should appear early across a ranked list.",
+        doubtWhen: "Usually reduces graded relevance to a binary label.",
+        tryThis: "Inspect per-query AP and pair it with nDCG to retain difficulty and relevance grades.",
+      },
+    },
+    ndcg: {
+      ko: {
+        trustWhen: "관련성 등급이 높은 항목을 위쪽에 배치했는지 평가할 때 유용하다.",
+        doubtWhen: "relevance grade와 cutoff K를 정하는 방식에 결과가 의존한다.",
+        tryThis: "등급 기준과 K를 명시하고 Recall@K 및 AP와 함께 비교하라.",
+      },
+      en: {
+        trustWhen: "Informative when highly relevant items should be ordered above partially relevant ones.",
+        doubtWhen: "Depends on how relevance grades and the cutoff K are defined.",
+        tryThis: "State the grading rubric and K, then compare with Recall@K and AP.",
+      },
+    },
+    clipscore: {
+      ko: {
+        trustWhen: "영상과 텍스트 embedding의 직접적인 의미 유사도를 참고할 때 유용하다.",
+        doubtWhen: "encoder의 학습 데이터, 도메인 이동, 임상적으로 중요한 세부 차이를 그대로 물려받는다.",
+        tryThis: "도메인 표본으로 encoder를 검증하고 retrieval metric과 오류 사례를 함께 검토하라.",
+      },
+      en: {
+        trustWhen: "Informative as a direct image-text embedding similarity signal.",
+        doubtWhen: "Inherits the encoder's training data, domain shift, and missed clinical details.",
+        tryThis: "Validate the encoder on target-domain samples and review retrieval metrics plus errors.",
+      },
+    },
+  },
 };
 
 export function metricJudgmentGuide(

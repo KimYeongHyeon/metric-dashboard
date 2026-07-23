@@ -66,4 +66,22 @@ describe("splitMetricText", () => {
       ["RadOT-Eval", "llm-evaluator-landscape"],
     ]);
   });
+
+  it("links VLM ranking and alignment metrics without swallowing AP", () => {
+    const allowed = new Set(["recall-at-k", "mrr", "map", "ndcg", "clipscore"]);
+    const segs = splitMetricText(
+      "Recall@1, Recall@3, Recall@K, MRR, mAP, nDCG, CLIPScore",
+      allowed,
+    );
+
+    expect(segs.filter((s) => s.sectionId).map((s) => [s.text, s.sectionId])).toEqual([
+      ["Recall@1", "recall-at-k"],
+      ["Recall@3", "recall-at-k"],
+      ["Recall@K", "recall-at-k"],
+      ["MRR", "mrr"],
+      ["mAP", "map"],
+      ["nDCG", "ndcg"],
+      ["CLIPScore", "clipscore"],
+    ]);
+  });
 });

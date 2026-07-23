@@ -40,6 +40,12 @@ const KO_METRIC_LABELS: Record<string, string> = {
   lateralityF1: "Laterality F1",
   temporalF1: "Temporal cue F1 proxy",
   safetyErrors: "Safety error count",
+  vlmRecallAt1: "Recall@1",
+  vlmRecallAt3: "Recall@3",
+  vlmMrr: "MRR",
+  vlmAveragePrecision: "AP (single query)",
+  vlmNdcgAt3: "nDCG@3",
+  vlmClipScore: "CLIPScore (top-1)",
 };
 
 /** The display label for a metric row in the active language. */

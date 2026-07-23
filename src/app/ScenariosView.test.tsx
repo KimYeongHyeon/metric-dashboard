@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { LanguageProvider } from "../i18n/LanguageContext";
 import { ScenariosView } from "./ScenariosView";
 import reportGenerationTopic from "../topics/report-generation";
+import vlmTopic from "../topics/vlm";
 import type { DegeneratePolicy, Vec2 } from "../types/engine";
 import type { Scenario, Topic } from "../types/topic";
 import type { Lang } from "../i18n/LanguageContext";
@@ -208,5 +209,23 @@ describe("ScenariosView", () => {
     renderView(reportGenerationTopic, "ko");
 
     expect(screen.getAllByRole("article")).toHaveLength(7);
+  });
+
+  it("renders three read-only VLM rank-flip cards with visual, legend, and table", () => {
+    renderView(vlmTopic, "en");
+
+    const cards = screen.getAllByRole("article");
+    expect(cards).toHaveLength(3);
+    for (const card of cards) {
+      expect(
+        within(card).getByRole("img", {
+          name: "Schematic visual cues for the selected query",
+        }),
+      ).toBeInTheDocument();
+      expect(within(card).getByLabelText("Relevance legend")).toBeInTheDocument();
+      expect(within(card).getByRole("table")).toBeInTheDocument();
+      expect(within(card).queryByRole("slider")).not.toBeInTheDocument();
+      expect(within(card).queryByRole("button")).not.toBeInTheDocument();
+    }
   });
 });

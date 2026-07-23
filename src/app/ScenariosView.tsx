@@ -29,6 +29,8 @@ import { ReportCueBoard } from "../topics/report-generation/ReportCueBoard";
 import { RegressionMetricTable } from "../topics/regression/RegressionMetricTable";
 import { RegressionPlot } from "../topics/regression/RegressionPlot";
 import { regressionComparisonRows } from "../topics/regression/scenarioRows";
+import { VlmRankingBoard } from "../topics/vlm/VlmRankingBoard";
+import { vlmComparisonRows } from "../topics/vlm/comparisonRows";
 
 interface ScenariosViewProps {
   topic: Topic;
@@ -394,6 +396,14 @@ function ReportScenarioPreview({ scenario, lang }: { scenario: Scenario; lang: L
 
 function ScenarioPreview({ scenario, lang }: { scenario: Scenario; lang: Lang }) {
   const { state } = scenario;
+  if (state.vlmRetrieval) {
+    return (
+      <div style={segPreviewStyle}>
+        <VlmRankingBoard state={state.vlmRetrieval} compact />
+        <MetricTable rows={vlmComparisonRows(state.vlmRetrieval)} />
+      </div>
+    );
+  }
   if (state.reportGeneration) {
     return <ReportScenarioPreview scenario={scenario} lang={lang} />;
   }

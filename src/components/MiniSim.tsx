@@ -23,6 +23,7 @@ import FrocAddFpSim from "./minisims/FrocAddFpSim";
 import MatchingDuplicateFpSim from "./minisims/MatchingDuplicateFpSim";
 import ClassificationMetricSim from "./minisims/ClassificationMetricSim";
 import ReportMetricSim from "./minisims/ReportMetricSim";
+import VlmRankingSim from "./minisims/VlmRankingSim";
 
 export interface MiniSimProps {
   config: MiniSimConfig;
@@ -50,6 +51,9 @@ const WIDGETS: Record<string, ComponentType<WidgetProps>> = {
   "report-temporal-direction": ReportMetricSim,
   "report-label-graph-granularity": ReportMetricSim,
   "report-error-weighting": ReportMetricSim,
+  "vlm-first-hit": VlmRankingSim,
+  "vlm-graded-order": VlmRankingSim,
+  "vlm-embedding-angle": VlmRankingSim,
 };
 
 const containerStyle: CSSProperties = {

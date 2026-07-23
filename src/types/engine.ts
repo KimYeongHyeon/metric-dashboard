@@ -54,6 +54,27 @@ export interface ReportComparisonState {
   candidateB: string;
 }
 
+export interface BilingualText {
+  readonly ko: string;
+  readonly en: string;
+}
+
+export interface VlmRetrievalItem {
+  readonly id: string;
+  readonly label: BilingualText;
+  readonly relevance: number;
+  readonly embedding: readonly number[];
+}
+
+export interface VlmRetrievalState {
+  readonly queryLabel: BilingualText;
+  readonly queryCues: readonly BilingualText[];
+  readonly queryEmbedding: readonly number[];
+  readonly items: readonly VlmRetrievalItem[];
+  readonly rankingA: readonly string[];
+  readonly rankingB: readonly string[];
+}
+
 export interface EngineState {
   grid: Grid;
   gt: Shape[];
@@ -69,6 +90,7 @@ export interface EngineState {
   };
   regression?: { points: RegressionPoint[]; pointsB?: RegressionPoint[] };
   reportGeneration?: ReportComparisonState;
+  vlmRetrieval?: VlmRetrievalState;
   policy: DegeneratePolicy;
   nsdToleranceMm?: number;
 }

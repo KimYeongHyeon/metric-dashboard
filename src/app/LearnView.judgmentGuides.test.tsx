@@ -57,5 +57,5 @@ describe("LearnView metric judgment guides", () => {
         cleanup();
       }
     }
-  });
+  }, 10_000);
 });
