@@ -54,4 +54,15 @@ describe("App shell", () => {
     },
     APP_TEST_TIMEOUT_MS,
   );
+
+  it("shows the Image Synthesis team credit", async () => {
+    renderApp();
+    const sidebar = screen.getByRole("navigation", { name: /topics/i });
+    await userEvent.click(
+      within(sidebar).getByRole("button", { name: /Image Synthesis/ }),
+    );
+    expect(
+      within(sidebar).getByText("리더: 한연규 · 보조: 김도예, 정윤성"),
+    ).toBeInTheDocument();
+  });
 });
