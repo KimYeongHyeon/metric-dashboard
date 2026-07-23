@@ -65,4 +65,13 @@ describe("App shell", () => {
       within(sidebar).getByText("리더: 한연규 · 보조: 김도예, 정윤성"),
     ).toBeInTheDocument();
   });
+
+  it("shows the VLM team credit", async () => {
+    renderApp();
+    const sidebar = screen.getByRole("navigation", { name: /topics/i });
+    await userEvent.click(
+      within(sidebar).getByRole("button", { name: /VLM Image–Text Alignment/ }),
+    );
+    expect(within(sidebar).getByText("리더: 민다빈")).toBeInTheDocument();
+  });
 });
