@@ -70,6 +70,12 @@ import {
   VlmNdcgFigure,
   VlmRecallFigure,
 } from "./VlmFigures";
+import {
+  SynthesisFidFigure,
+  SynthesisKidFigure,
+  SynthesisPrecisionFigure,
+  SynthesisRecallFigure,
+} from "./SynthesisFigures";
 
 interface MetricFigureProps {
   /** Figure key from the contract; unknown/undefined renders nothing. */
@@ -130,6 +136,10 @@ const FIGURES: Record<string, ComponentType> = {
   "vlm-map": VlmMapFigure,
   "vlm-ndcg": VlmNdcgFigure,
   "vlm-clipscore": VlmClipScoreFigure,
+  "synth-fid": SynthesisFidFigure,
+  "synth-kid": SynthesisKidFigure,
+  "synth-precision": SynthesisPrecisionFigure,
+  "synth-recall": SynthesisRecallFigure,
 };
 
 const L = {

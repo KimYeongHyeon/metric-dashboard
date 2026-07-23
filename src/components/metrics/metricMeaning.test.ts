@@ -2,7 +2,10 @@ import { describe, expect, it } from "vitest";
 import { metricMeaning } from "./metricMeaning";
 
 /** The eight metric keys this dashboard renders. */
-const KNOWN_KEYS = ["dice", "iou", "sensitivity", "precision", "nsd", "hd95", "assd", "volRel"] as const;
+const KNOWN_KEYS = [
+  "dice", "iou", "sensitivity", "precision", "nsd", "hd95", "assd", "volRel",
+  "fid", "kid", "generativePrecision", "generativeRecall",
+] as const;
 
 describe("metricMeaning", () => {
   it("returns a non-empty Korean description for every known key", () => {

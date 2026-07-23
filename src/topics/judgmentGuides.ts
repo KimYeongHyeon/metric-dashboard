@@ -464,6 +464,56 @@ export const METRIC_JUDGMENT_GUIDES: Readonly<
       },
     },
   },
+  synthesis: {
+    fid: {
+      ko: {
+        trustWhen: "같은 encoder와 전처리에서 두 cohort의 특징 평균과 공분산 차이를 요약할 때 유용하다.",
+        doubtWhen: "multimodal 구조, 희귀 소견, 표본 수 차이를 하나의 Gaussian 요약이 숨길 수 있다.",
+        tryThis: "표본 수를 맞추고 특징 scatter, KID, Generative Precision/Recall을 함께 확인하라.",
+      },
+      en: {
+        trustWhen: "Informative for mean and covariance separation under the same encoder and preprocessing.",
+        doubtWhen: "Blind when one Gaussian summary hides multimodality, rare findings, or sample-count effects.",
+        tryThis: "Match sample counts and inspect the feature scatter, KID, and Generative Precision/Recall.",
+      },
+    },
+    kid: {
+      ko: {
+        trustWhen: "유한 표본에서 polynomial-kernel 분포 차이를 unbiased estimator로 비교할 때 유용하다.",
+        doubtWhen: "kernel·encoder·표본 수가 다르거나 음수 추정치를 모집단 거리로 해석하면 흔들린다.",
+        tryThis: "동일한 설정으로 반복 표본추출하고 추정치 분포와 FID를 함께 보고하라.",
+      },
+      en: {
+        trustWhen: "Informative for unbiased finite-sample polynomial-kernel discrepancy estimates.",
+        doubtWhen: "Blind when kernel, encoder, or sample count differs, or a negative estimate is read as a population distance.",
+        tryThis: "Resample under matched settings and report the estimate distribution beside FID.",
+      },
+    },
+    "generative-precision": {
+      ko: {
+        trustWhen: "생성 sample이 reference 특징 지지집합 안에 놓이는 비율을 fidelity 관점에서 볼 때 유용하다.",
+        doubtWhen: "한 mode에만 머무는 생성기도 높은 값을 가질 수 있어 coverage를 직접 말하지 않는다.",
+        tryThis: "Generative Recall과 mode별 scatter를 함께 확인하고 k를 명시하라.",
+      },
+      en: {
+        trustWhen: "Informative for the fraction of generated samples inside reference feature support.",
+        doubtWhen: "Blind to coverage because samples can remain inside only one reference mode.",
+        tryThis: "Pair it with Generative Recall and a mode-level scatter, and state k.",
+      },
+    },
+    "generative-recall": {
+      ko: {
+        trustWhen: "생성 지지집합이 reference mode를 얼마나 덮는지 coverage 관점에서 볼 때 유용하다.",
+        doubtWhen: "넓게 퍼진 unsupported sample이 coverage를 올릴 수 있고 작은 희귀 mode는 불안정하다.",
+        tryThis: "Generative Precision, mode별 표본 수, 지지집합 반경을 함께 검토하라.",
+      },
+      en: {
+        trustWhen: "Informative for how much reference support is covered by generated samples.",
+        doubtWhen: "Blind when unsupported spread raises coverage or rare modes are unstable in a small set.",
+        tryThis: "Inspect Generative Precision, per-mode sample counts, and support radii together.",
+      },
+    },
+  },
   "report-generation": {
     bleu: {
       ko: {

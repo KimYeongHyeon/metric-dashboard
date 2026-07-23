@@ -16,4 +16,6 @@ export interface MetricRow {
   unit?: string;
   /** Whether a higher value indicates a better result. */
   higherIsBetter: boolean;
+  /** Optional display precision when the default two decimals would hide a real difference. */
+  decimals?: number;
 }

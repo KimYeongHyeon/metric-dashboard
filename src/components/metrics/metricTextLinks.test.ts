@@ -84,4 +84,18 @@ describe("splitMetricText", () => {
       ["CLIPScore", "clipscore"],
     ]);
   });
+
+  it("links synthesis metric names to their local sections", () => {
+    const allowed = new Set(["fid", "kid", "generative-precision", "generative-recall"]);
+    const linked = splitMetricText(
+      "FID, KID, Generative Precision, and Generative Recall",
+      allowed,
+    ).filter((segment) => segment.sectionId);
+    expect(linked.map((segment) => [segment.text, segment.sectionId])).toEqual([
+      ["FID", "fid"],
+      ["KID", "kid"],
+      ["Generative Precision", "generative-precision"],
+      ["Generative Recall", "generative-recall"],
+    ]);
+  });
 });

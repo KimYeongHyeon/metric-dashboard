@@ -31,6 +31,8 @@ import { RegressionPlot } from "../topics/regression/RegressionPlot";
 import { regressionComparisonRows } from "../topics/regression/scenarioRows";
 import { VlmRankingBoard } from "../topics/vlm/VlmRankingBoard";
 import { vlmComparisonRows } from "../topics/vlm/comparisonRows";
+import { FeatureSpaceLegend, FeatureSpacePlot } from "../topics/synthesis/FeatureSpacePlot";
+import { synthesisComparisonRows } from "../components/metrics/synthesisComparisonRows";
 
 interface ScenariosViewProps {
   topic: Topic;
@@ -396,6 +398,28 @@ function ReportScenarioPreview({ scenario, lang }: { scenario: Scenario; lang: L
 
 function ScenarioPreview({ scenario, lang }: { scenario: Scenario; lang: Lang }) {
   const { state } = scenario;
+  if (state.synthesis) {
+    return (
+      <div className="synth-scenario-preview" style={segPreviewStyle}>
+        <style>{`
+          @media (max-width:460px) {
+            .synth-scenario-preview [data-role="metric-name"] {
+              display:block;
+              margin-bottom:var(--space-1);
+            }
+          }
+        `}</style>
+        <FeatureSpacePlot state={state.synthesis} compact />
+        <FeatureSpaceLegend />
+        <MetricTable
+          rows={synthesisComparisonRows(state.synthesis)}
+          showRelativeCue
+          showBars
+          compact
+        />
+      </div>
+    );
+  }
   if (state.vlmRetrieval) {
     return (
       <div style={segPreviewStyle}>

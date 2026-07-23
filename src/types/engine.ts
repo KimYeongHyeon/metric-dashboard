@@ -75,6 +75,13 @@ export interface VlmRetrievalState {
   readonly rankingB: readonly string[];
 }
 
+export interface SynthesisComparisonState {
+  reference: Vec2[];
+  samplesA: Vec2[];
+  samplesB: Vec2[];
+  k: number;
+}
+
 export interface EngineState {
   grid: Grid;
   gt: Shape[];
@@ -91,6 +98,7 @@ export interface EngineState {
   regression?: { points: RegressionPoint[]; pointsB?: RegressionPoint[] };
   reportGeneration?: ReportComparisonState;
   vlmRetrieval?: VlmRetrievalState;
+  synthesis?: SynthesisComparisonState;
   policy: DegeneratePolicy;
   nsdToleranceMm?: number;
 }

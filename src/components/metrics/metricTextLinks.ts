@@ -14,6 +14,8 @@
  * "Surface Dice" / "표면 Dice" over a bare "Dice".
  */
 const METRIC_TOKENS: { token: string; sectionIds: readonly string[] }[] = [
+  { token: "Generative Precision", sectionIds: ["generative-precision"] },
+  { token: "Generative Recall", sectionIds: ["generative-recall"] },
   { token: "Clinical Acceptance", sectionIds: ["clinical-acceptance"] },
   { token: "RadOT-Eval", sectionIds: ["llm-evaluator-landscape"] },
   { token: "SRR-BERT F1", sectionIds: ["srr-bert-f1"] },
@@ -64,6 +66,8 @@ const METRIC_TOKENS: { token: string; sectionIds: readonly string[] }[] = [
   { token: "MAE", sectionIds: ["mae"] },
   { token: "R²", sectionIds: ["r2"] },
   { token: "R2", sectionIds: ["r2"] },
+  { token: "FID", sectionIds: ["fid"] },
+  { token: "KID", sectionIds: ["kid"] },
   { token: "HD95", sectionIds: ["hd95"] },
   { token: "표면 Dice", sectionIds: ["nsd"] },
   { token: "Surface Dice", sectionIds: ["nsd"] },

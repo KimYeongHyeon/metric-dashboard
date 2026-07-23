@@ -46,6 +46,10 @@ const KO_METRIC_LABELS: Record<string, string> = {
   vlmAveragePrecision: "AP (single query)",
   vlmNdcgAt3: "nDCG@3",
   vlmClipScore: "CLIPScore (top-1)",
+  fid: "FID",
+  kid: "KID",
+  generativePrecision: "Generative Precision",
+  generativeRecall: "Generative Recall",
 };
 
 /** The display label for a metric row in the active language. */

@@ -296,11 +296,13 @@ function ValueWithBar({
   unit,
   color,
   fraction,
+  decimals,
 }: {
   value: number;
   unit?: string;
   color: string;
   fraction: number;
+  decimals: number;
 }) {
   return (
     <span
@@ -329,7 +331,7 @@ function ValueWithBar({
         />
       )}
       <span style={{ position: "relative" }}>
-        <AnimatedMetric value={value} unit={unit} decimals={DECIMALS} size="sm" />
+        <AnimatedMetric value={value} unit={unit} decimals={decimals} size="sm" />
       </span>
     </span>
   );
@@ -393,7 +395,9 @@ export function MetricTable({
                 }}
               >
                 <th className="metric-table-metric" scope="row" style={metricCell}>
-                  {localizedMetricLabel(row.key, row.label, lang)}
+                  <span data-role="metric-name">
+                    {localizedMetricLabel(row.key, row.label, lang)}
+                  </span>
                   <span
                     style={directionStyle}
                     role="img"
@@ -422,9 +426,10 @@ export function MetricTable({
                       unit={row.unit}
                       color="var(--c-pred-a)"
                       fraction={barFraction(row.a, row.a, row.b)}
+                      decimals={row.decimals ?? DECIMALS}
                     />
                   ) : (
-                    <AnimatedMetric value={row.a} unit={row.unit} decimals={DECIMALS} size="sm" />
+                    <AnimatedMetric value={row.a} unit={row.unit} decimals={row.decimals ?? DECIMALS} size="sm" />
                   )}
                 </td>
                 <td className="metric-table-value" style={valueCellStyle("B", rowWinner, flagged, compact)}>
@@ -434,9 +439,10 @@ export function MetricTable({
                       unit={row.unit}
                       color="var(--c-pred-b)"
                       fraction={barFraction(row.b, row.a, row.b)}
+                      decimals={row.decimals ?? DECIMALS}
                     />
                   ) : (
-                    <AnimatedMetric value={row.b} unit={row.unit} decimals={DECIMALS} size="sm" />
+                    <AnimatedMetric value={row.b} unit={row.unit} decimals={row.decimals ?? DECIMALS} size="sm" />
                   )}
                 </td>
               </tr>

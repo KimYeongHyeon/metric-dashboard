@@ -14,6 +14,7 @@ describe("topicRegistry", () => {
       "regression",
       "report-generation",
       "segmentation",
+      "synthesis",
       "vlm",
     ]);
   });

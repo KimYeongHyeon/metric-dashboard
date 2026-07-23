@@ -163,6 +163,22 @@ const METRIC_MEANINGS: Record<string, Record<Lang, string>> = {
     ko: "첫 영상과 query embedding의 코사인 유사도 기반 점수",
     en: "Cosine-similarity score for the top image and query embeddings",
   },
+  fid: {
+    ko: "실제·생성 특징의 평균과 공분산 차이",
+    en: "Difference in means and covariances of real and generated features",
+  },
+  kid: {
+    ko: "실제·생성 특징 사이의 unbiased kernel discrepancy 추정치",
+    en: "Unbiased kernel discrepancy estimate between real and generated features",
+  },
+  generativePrecision: {
+    ko: "생성 sample 중 reference 지지집합 안에 놓인 비율",
+    en: "Fraction of generated samples inside the reference support",
+  },
+  generativeRecall: {
+    ko: "reference sample 중 생성 지지집합이 덮는 비율",
+    en: "Fraction of reference samples covered by generated support",
+  },
 };
 
 /**

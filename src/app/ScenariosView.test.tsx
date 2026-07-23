@@ -4,6 +4,7 @@ import { LanguageProvider } from "../i18n/LanguageContext";
 import { ScenariosView } from "./ScenariosView";
 import reportGenerationTopic from "../topics/report-generation";
 import vlmTopic from "../topics/vlm";
+import synthesisTopic from "../topics/synthesis";
 import type { DegeneratePolicy, Vec2 } from "../types/engine";
 import type { Scenario, Topic } from "../types/topic";
 import type { Lang } from "../i18n/LanguageContext";
@@ -223,6 +224,18 @@ describe("ScenariosView", () => {
         }),
       ).toBeInTheDocument();
       expect(within(card).getByLabelText("Relevance legend")).toBeInTheDocument();
+      expect(within(card).getByRole("table")).toBeInTheDocument();
+      expect(within(card).queryByRole("slider")).not.toBeInTheDocument();
+      expect(within(card).queryByRole("button")).not.toBeInTheDocument();
+    }
+  });
+
+  it("renders synthesis scenarios as read-only plot, legend, and table cards", () => {
+    renderView(synthesisTopic, "en");
+    expect(screen.getAllByRole("article")).toHaveLength(4);
+    for (const card of screen.getAllByRole("article")) {
+      expect(within(card).getByRole("img", { name: /feature space/i })).toBeInTheDocument();
+      expect(within(card).getByText("Reference")).toBeInTheDocument();
       expect(within(card).getByRole("table")).toBeInTheDocument();
       expect(within(card).queryByRole("slider")).not.toBeInTheDocument();
       expect(within(card).queryByRole("button")).not.toBeInTheDocument();
