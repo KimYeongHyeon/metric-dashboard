@@ -43,16 +43,17 @@ describe("SynthesisPlayground", () => {
     addPoint(210, 75);
     expect(screen.getByRole("table")).toBeInTheDocument();
     expect(screen.getByText("Generative Precision")).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: "2" })).toBeDisabled();
   });
 
   it("offers four varied presets and detaches after editing", async () => {
     const user = userEvent.setup();
     renderPlayground();
-    await user.click(screen.getByText("Load an example"));
     const group = screen.getByRole("group", { name: "Synthesis presets" });
     expect(within(group).getAllByRole("button")).toHaveLength(4);
     await user.click(within(group).getByRole("button", { name: SYNTH_PRESETS[0].label }));
     expect(screen.getByRole("table")).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: "2" })).toBeEnabled();
     expect(within(group).getByRole("button", { name: SYNTH_PRESETS[0].label })).toHaveAttribute("aria-pressed", "true");
     addPoint(160, 130);
     expect(within(group).getByRole("button", { name: SYNTH_PRESETS[0].label })).toHaveAttribute("aria-pressed", "false");

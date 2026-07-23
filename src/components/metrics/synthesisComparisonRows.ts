@@ -21,6 +21,29 @@ function comparisonDecimals(a: number, b: number): number {
   return 6;
 }
 
+function comparisonRow(
+  key: string,
+  label: string,
+  a: number,
+  b: number,
+  higherIsBetter: boolean,
+): MetricRow {
+  const decimals = comparisonDecimals(a, b);
+  const visuallyEqual =
+    Number.isFinite(a) &&
+    Number.isFinite(b) &&
+    a.toFixed(decimals) === b.toFixed(decimals);
+  const displayed = visuallyEqual ? Number(a.toFixed(decimals)) : undefined;
+  return {
+    key,
+    label,
+    a: displayed ?? a,
+    b: displayed ?? b,
+    higherIsBetter,
+    decimals,
+  };
+}
+
 export function synthesisMetricValues(
   reference: readonly Vec2[],
   generated: readonly Vec2[],
@@ -39,37 +62,21 @@ export function synthesisComparisonRows(state: SynthesisComparisonState): Metric
   const a = synthesisMetricValues(state.reference, state.samplesA, state.k);
   const b = synthesisMetricValues(state.reference, state.samplesB, state.k);
   return [
-    {
-      key: "fid",
-      label: "FID",
-      a: a.fid,
-      b: b.fid,
-      higherIsBetter: false,
-      decimals: comparisonDecimals(a.fid, b.fid),
-    },
-    {
-      key: "kid",
-      label: "KID",
-      a: a.kid,
-      b: b.kid,
-      higherIsBetter: false,
-      decimals: comparisonDecimals(a.kid, b.kid),
-    },
-    {
-      key: "generativePrecision",
-      label: "Generative Precision",
-      a: a.generativePrecision,
-      b: b.generativePrecision,
-      higherIsBetter: true,
-      decimals: comparisonDecimals(a.generativePrecision, b.generativePrecision),
-    },
-    {
-      key: "generativeRecall",
-      label: "Generative Recall",
-      a: a.generativeRecall,
-      b: b.generativeRecall,
-      higherIsBetter: true,
-      decimals: comparisonDecimals(a.generativeRecall, b.generativeRecall),
-    },
+    comparisonRow("fid", "FID", a.fid, b.fid, false),
+    comparisonRow("kid", "KID", a.kid, b.kid, false),
+    comparisonRow(
+      "generativePrecision",
+      "Generative Precision",
+      a.generativePrecision,
+      b.generativePrecision,
+      true,
+    ),
+    comparisonRow(
+      "generativeRecall",
+      "Generative Recall",
+      a.generativeRecall,
+      b.generativeRecall,
+      true,
+    ),
   ];
 }

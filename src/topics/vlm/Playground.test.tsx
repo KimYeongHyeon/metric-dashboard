@@ -35,7 +35,6 @@ describe("VLM Playground", () => {
     const user = userEvent.setup();
     renderPlayground();
 
-    await user.click(screen.getByText(/Load an example/i));
     await user.click(screen.getByRole("button", { name: /First hit vs coverage/i }));
     expect(screen.getByText("Recall@1")).toBeInTheDocument();
     expect(screen.getByText("nDCG@3")).toBeInTheDocument();
@@ -51,7 +50,6 @@ describe("VLM Playground", () => {
   it("reset returns to the empty query step", async () => {
     const user = userEvent.setup();
     renderPlayground();
-    await user.click(screen.getByText(/Load an example/i));
     await user.click(screen.getByRole("button", { name: /Similarity vs assertion/i }));
     await user.click(screen.getByRole("button", { name: /Reset to empty/i }));
     expect(screen.getByText(/STEP 1\/3/)).toBeInTheDocument();

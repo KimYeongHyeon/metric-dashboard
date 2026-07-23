@@ -32,7 +32,7 @@ const L = {
     reference: "Reference",
     a: "예측 A",
     b: "예측 B",
-    metrics: "Live metric (A 대 B)",
+    metrics: "실시간 지표 (A 대 B)",
     advanced: "고급: 지지집합 이웃 수 k",
     dismiss: "닫기",
     showGuide: "안내 다시 보기",
@@ -78,6 +78,17 @@ function replaceLayer(
   if (layer === "reference") return { ...state, reference: points };
   if (layer === "A") return { ...state, samplesA: points };
   return { ...state, samplesB: points };
+}
+
+function normalizeSupportK(
+  state: SynthesisComparisonState,
+): SynthesisComparisonState {
+  const smallestLayer = Math.min(
+    state.reference.length,
+    state.samplesA.length,
+    state.samplesB.length,
+  );
+  return state.k < smallestLayer ? state : { ...state, k: 1 };
 }
 
 const pageStyle: CSSProperties = {
@@ -160,10 +171,15 @@ export default function SynthesisPlayground() {
   const activeLayer = isCompare ? manualLayer : synthesisStageLayer(stage)!;
   const rows = isCompare ? synthesisComparisonRows(state) : [];
   const activePreset = SYNTH_PRESETS.find((preset) => preset.id === activePresetId);
+  const canUseK2 = Math.min(
+    state.reference.length,
+    state.samplesA.length,
+    state.samplesB.length,
+  ) > 2;
 
   const mutate = (next: SynthesisComparisonState, detach = true) => {
     setHistory((previous) => [...previous, cloneSynthesisState(state)]);
-    setState(cloneSynthesisState(next));
+    setState(cloneSynthesisState(normalizeSupportK(next)));
     if (detach) setActivePresetId("");
   };
 
@@ -176,7 +192,7 @@ export default function SynthesisPlayground() {
   const undo = () => {
     const previous = history.at(-1);
     if (!previous) return;
-    setState(previous);
+    setState(normalizeSupportK(previous));
     setHistory((items) => items.slice(0, -1));
     setActivePresetId("");
   };
@@ -221,8 +237,8 @@ export default function SynthesisPlayground() {
         <h2 style={headingStyle}>{t.title}</h2>
         <p style={noteStyle}>{t.subtitle}</p>
       </header>
-      <details style={panelStyle}>
-        <summary style={{ cursor: "pointer", fontWeight: 600 }}>{t.examples}</summary>
+      <section style={panelStyle}>
+        <h3 style={headingStyle}>{t.examples}</h3>
         <div className="synth-preset-row" role="group" aria-label={t.presets}>
           {SYNTH_PRESETS.map((preset) => (
             <button
@@ -238,7 +254,7 @@ export default function SynthesisPlayground() {
           ))}
         </div>
         {activePreset ? <p style={noteStyle}>{presetDescription(activePreset, lang)}</p> : null}
-      </details>
+      </section>
 
       <div className="synth-pg-split" style={splitStyle}>
         <section style={panelStyle}>
@@ -306,7 +322,7 @@ export default function SynthesisPlayground() {
                   style={{ ...buttonStyle, marginLeft: "var(--space-2)" }}
                 >
                   <option value={1}>1</option>
-                  <option value={2}>2</option>
+                  <option value={2} disabled={!canUseK2}>2</option>
                 </select>
               </label>
             </>

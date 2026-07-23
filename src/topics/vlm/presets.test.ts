@@ -10,6 +10,11 @@ describe("VLM retrieval presets", () => {
       "similarity-vs-assertion",
       "exact-vs-many-relevant",
     ]);
+    expect(VLM_PRESETS.map((preset) => preset.state.queryVisual)).toEqual([
+      "opacity",
+      "no-pneumothorax",
+      "bilateral-effusion",
+    ]);
   });
 
   it("makes every documented A-vs-B rank flip numerically true", () => {

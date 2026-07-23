@@ -69,6 +69,7 @@ export interface VlmRetrievalItem {
 export interface VlmRetrievalState {
   readonly queryLabel: BilingualText;
   readonly queryCues: readonly BilingualText[];
+  readonly queryVisual: "opacity" | "no-pneumothorax" | "bilateral-effusion";
   readonly queryEmbedding: readonly number[];
   readonly items: readonly VlmRetrievalItem[];
   readonly rankingA: readonly string[];

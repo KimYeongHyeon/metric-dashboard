@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import type { ReactElement } from "react";
@@ -42,5 +42,18 @@ describe("Sidebar", () => {
     await userEvent.click(screen.getByRole("button", { name: /Image Segmentation/ }));
 
     expect(onSelect).toHaveBeenCalledWith("segmentation");
+  });
+
+  it("exposes a mobile topic-menu toggle with expanded state", async () => {
+    const { container } = renderEn(
+      <Sidebar topics={topics} activeId="segmentation" onSelect={() => {}} />,
+    );
+    const toggle = container.querySelector<HTMLButtonElement>(".sidebar-menu-toggle");
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(toggle as HTMLButtonElement);
+    expect(container.querySelector(".sidebar-menu-toggle"))
+      .toHaveAttribute("aria-label", "Close topic menu");
+    expect(container.querySelector(".sidebar-menu-toggle"))
+      .toHaveAttribute("aria-expanded", "true");
   });
 });

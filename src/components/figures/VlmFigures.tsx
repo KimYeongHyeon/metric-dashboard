@@ -36,7 +36,7 @@ export function VlmRecallFigure() {
     ? ["부분 관련 caption", "관련 없음", "정확한 caption", "관련 caption"]
     : ["partly relevant caption", "unrelated", "exact caption", "relevant caption"];
   return (
-    <svg viewBox="0 0 520 178" role="img" aria-label={lang === "ko" ? "Recall@K가 top-K의 관련 항목 회수를 세는 도식" : "Recall@K counts relevant items retrieved within top K"} style={svgStyle}>
+    <svg className="vlm-metric-figure" viewBox="0 0 520 178" role="img" aria-label={lang === "ko" ? "Recall@K가 top-K의 관련 항목 회수를 세는 도식" : "Recall@K counts relevant items retrieved within top K"} style={svgStyle}>
       {labels.map((label, index) => (
         <RankItem key={label} rank={index + 1} relevance={[1, 0, 3, 2][index] as number} label={label} />
       ))}
@@ -53,7 +53,7 @@ export function VlmMrrFigure() {
   const { lang } = useLang();
   const labels = lang === "ko" ? ["관련 없음", "관련 없음", "첫 relevant", "추가 relevant"] : ["unrelated", "unrelated", "first relevant", "another relevant"];
   return (
-    <svg viewBox="0 0 520 178" role="img" aria-label={lang === "ko" ? "첫 relevant 항목의 역순위를 보여주는 MRR 도식" : "MRR uses the reciprocal rank of the first relevant item"} style={svgStyle}>
+    <svg className="vlm-metric-figure" viewBox="0 0 520 178" role="img" aria-label={lang === "ko" ? "첫 relevant 항목의 역순위를 보여주는 MRR 도식" : "MRR uses the reciprocal rank of the first relevant item"} style={svgStyle}>
       {labels.map((label, index) => (
         <RankItem key={`${label}-${index}`} rank={index + 1} relevance={[0, 0, 2, 1][index] as number} label={label} />
       ))}
@@ -66,7 +66,7 @@ export function VlmMrrFigure() {
 export function VlmMapFigure() {
   const { lang } = useLang();
   return (
-    <svg viewBox="0 0 520 178" role="img" aria-label={lang === "ko" ? "relevant rank마다 precision을 평균하는 AP 도식" : "AP averages precision at each relevant rank"} style={svgStyle}>
+    <svg className="vlm-metric-figure" viewBox="0 0 520 178" role="img" aria-label={lang === "ko" ? "relevant rank마다 precision을 평균하는 AP 도식" : "AP averages precision at each relevant rank"} style={svgStyle}>
       {[3, 0, 2, 0].map((relevance, index) => (
         <g key={index} transform={`translate(28 ${28 + index * 34})`}>
           <circle cx={12} cy={12} r={10} fill={relevance > 0 ? "var(--c-gt)" : "var(--c-surface-2)"} stroke="var(--c-border)" />
@@ -78,8 +78,8 @@ export function VlmMapFigure() {
           </text>
         </g>
       ))}
-      <text x={360} y={82} fill="var(--c-pred-a-text)">AP = mean(P@relevant ranks)</text>
-      <text x={360} y={112} fill="var(--c-text-dim)">
+      <text x={500} y={82} textAnchor="end" fill="var(--c-pred-a-text)">AP = mean(P@relevant ranks)</text>
+      <text x={500} y={112} textAnchor="end" fill="var(--c-text-dim)">
         {lang === "ko" ? "mAP = query별 AP 평균" : "mAP = mean AP across queries"}
       </text>
     </svg>
@@ -90,7 +90,7 @@ export function VlmNdcgFigure() {
   const { lang } = useLang();
   const relevance = [1, 3, 2, 0];
   return (
-    <svg viewBox="0 0 520 190" role="img" aria-label={lang === "ko" ? "graded relevance와 rank discount를 보여주는 nDCG 도식" : "nDCG combines graded relevance with rank discount"} style={svgStyle}>
+    <svg className="vlm-metric-figure" viewBox="0 0 520 190" role="img" aria-label={lang === "ko" ? "graded relevance와 rank discount를 보여주는 nDCG 도식" : "nDCG combines graded relevance with rank discount"} style={svgStyle}>
       {relevance.map((grade, index) => {
         const height = grade * 32;
         return (
@@ -112,7 +112,7 @@ export function VlmNdcgFigure() {
 export function VlmClipScoreFigure() {
   const { lang } = useLang();
   return (
-    <svg viewBox="0 0 520 190" role="img" aria-label={lang === "ko" ? "image와 caption embedding의 cosine similarity를 보여주는 CLIPScore 도식" : "CLIPScore uses cosine similarity between image and caption embeddings"} style={svgStyle}>
+    <svg className="vlm-metric-figure" viewBox="0 0 520 190" role="img" aria-label={lang === "ko" ? "image와 caption embedding의 cosine similarity를 보여주는 CLIPScore 도식" : "CLIPScore uses cosine similarity between image and caption embeddings"} style={svgStyle}>
       <defs>
         <marker id="vlm-vector-a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
           <path d="M0,0 L8,4 L0,8 Z" fill="var(--c-pred-a)" />

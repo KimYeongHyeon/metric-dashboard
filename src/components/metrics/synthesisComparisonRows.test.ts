@@ -65,4 +65,16 @@ describe("synthesisComparisonRows", () => {
     expect(decimals).toBeGreaterThan(2);
     expect(fid?.a.toFixed(decimals)).not.toBe(fid?.b.toFixed(decimals));
   });
+
+  it("treats differences hidden at maximum display precision as visual ties", () => {
+    const rowsWithSubpixelShift = synthesisComparisonRows({
+      reference: [[0, 0], [0, 0.1], [0.1, 0], [0.1, 0.1]],
+      samplesA: [[0, 0], [0, 0.1], [0.1, 0], [0.1, 0.1]],
+      samplesB: [[1e-8, 0], [1e-8, 0.1], [0.10000001, 0], [0.10000001, 0.1]],
+      k: 1,
+    });
+    const fid = rowsWithSubpixelShift.find((row) => row.key === "fid");
+    expect(fid?.a).toBe(fid?.b);
+    expect(fid && winner(fid)).toBe("tie");
+  });
 });

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
 import { distributionStats, supportRadii } from "../../engine/metrics/synthesis";
 import { useLang } from "../../i18n/LanguageContext";
@@ -61,16 +61,21 @@ function ellipseFor(points: readonly Vec2[]) {
   const stats = distributionStats(points);
   if (!stats) return null;
   const [[a, b], [, d]] = stats.covariance;
-  const angle = 0.5 * Math.atan2(2 * b, a - d);
-  const delta = Math.sqrt(Math.max(0, (a - d) ** 2 + 4 * b ** 2));
-  const lambda1 = Math.max(0, (a + d + delta) / 2);
-  const lambda2 = Math.max(0, (a + d - delta) / 2);
+  const screenA = a * PLOT_W ** 2;
+  const screenB = -b * PLOT_W * PLOT_H;
+  const screenD = d * PLOT_H ** 2;
+  const angle = 0.5 * Math.atan2(2 * screenB, screenA - screenD);
+  const delta = Math.sqrt(
+    Math.max(0, (screenA - screenD) ** 2 + 4 * screenB ** 2),
+  );
+  const lambda1 = Math.max(0, (screenA + screenD + delta) / 2);
+  const lambda2 = Math.max(0, (screenA + screenD - delta) / 2);
   return {
     cx: sx(stats.mean[0]),
     cy: sy(stats.mean[1]),
-    rx: Math.max(5, Math.sqrt(lambda1) * PLOT_W),
-    ry: Math.max(4, Math.sqrt(lambda2) * PLOT_H),
-    angle: (-angle * 180) / Math.PI,
+    rx: Math.max(5, Math.sqrt(lambda1)),
+    ry: Math.max(4, Math.sqrt(lambda2)),
+    angle: (angle * 180) / Math.PI,
   };
 }
 
@@ -155,7 +160,7 @@ function PointMarks({
   });
 }
 
-function SupportCircles({
+function SupportEllipses({
   points,
   k,
   color,
@@ -167,17 +172,41 @@ function SupportCircles({
   const radii = supportRadii(points, k);
   if (radii.length !== points.length) return null;
   return points.map(([x, y], index) => (
-    <circle
+    <ellipse
       key={`support-${index}`}
+      data-role="support-region"
       cx={sx(x)}
       cy={sy(y)}
-      r={Math.max(2, (radii[index] ?? 0) * Math.min(PLOT_W, PLOT_H))}
+      rx={Math.max(2, (radii[index] ?? 0) * PLOT_W)}
+      ry={Math.max(2, (radii[index] ?? 0) * PLOT_H)}
       fill="none"
       stroke={color}
       strokeWidth="1"
       opacity="0.36"
     />
   ));
+}
+
+function pointerToFeaturePoint(
+  clientX: number,
+  clientY: number,
+  rect: Pick<DOMRect, "left" | "top" | "width" | "height">,
+): Vec2 | undefined {
+  if (rect.width <= 0 || rect.height <= 0) return undefined;
+  const scale = Math.min(rect.width / WIDTH, rect.height / HEIGHT);
+  const offsetX = rect.left + (rect.width - WIDTH * scale) / 2;
+  const offsetY = rect.top + (rect.height - HEIGHT * scale) / 2;
+  const svgX = (clientX - offsetX) / scale;
+  const svgY = (clientY - offsetY) / scale;
+  if (
+    svgX < PAD_X ||
+    svgX > WIDTH - PAD_X ||
+    svgY < PAD_Y ||
+    svgY > HEIGHT - PAD_Y
+  ) {
+    return undefined;
+  }
+  return [(svgX - PAD_X) / PLOT_W, 1 - (svgY - PAD_Y) / PLOT_H];
 }
 
 export function FeatureSpaceLegend() {
@@ -214,6 +243,7 @@ export function FeatureSpacePlot({
   const { lang } = useLang();
   const t = L[lang];
   const [cursor, setCursor] = useState<Vec2>([0.5, 0.5]);
+  const clipId = `synth-plot-${useId().replaceAll(":", "")}`;
   const interactive = Boolean(activeLayer && onAddPoint);
 
   const add = (point: Vec2) => {
@@ -223,9 +253,8 @@ export function FeatureSpacePlot({
   const handlePointer = (event: PointerEvent<SVGSVGElement>) => {
     if (!interactive) return;
     const rect = event.currentTarget.getBoundingClientRect();
-    const x = clamp01((event.clientX - rect.left) / rect.width);
-    const y = clamp01(1 - (event.clientY - rect.top) / rect.height);
-    const point: Vec2 = [x, y];
+    const point = pointerToFeaturePoint(event.clientX, event.clientY, rect);
+    if (!point) return;
     setCursor(point);
     add(point);
   };
@@ -259,6 +288,11 @@ export function FeatureSpacePlot({
         onPointerDown={handlePointer}
         onKeyDown={handleKey}
       >
+        <defs>
+          <clipPath id={clipId}>
+            <rect x={PAD_X} y={PAD_Y} width={PLOT_W} height={PLOT_H} rx="8" />
+          </clipPath>
+        </defs>
         <rect
           x={PAD_X}
           y={PAD_Y}
@@ -274,25 +308,27 @@ export function FeatureSpacePlot({
             <line x1={PAD_X} y1={sy(value)} x2={WIDTH - PAD_X} y2={sy(value)} stroke="var(--c-border)" opacity=".45" />
           </g>
         ))}
-        {showSupport && state.reference.length > 1 ? (
-          <>
-            <SupportCircles points={state.reference} k={state.k} color="var(--c-gt)" />
-            <SupportCircles points={state.samplesA} k={state.k} color="var(--c-pred-a)" />
-            <SupportCircles points={state.samplesB} k={state.k} color="var(--c-pred-b)" />
-          </>
-        ) : null}
-        <DistributionEllipse points={state.reference} color="var(--c-gt)" />
-        <DistributionEllipse points={state.samplesA} color="var(--c-pred-a)" />
-        <DistributionEllipse points={state.samplesB} color="var(--c-pred-b)" />
-        <PointMarks points={state.reference} layer="reference" />
-        <PointMarks points={state.samplesA} layer="A" />
-        <PointMarks points={state.samplesB} layer="B" />
-        {interactive ? (
-          <g aria-hidden="true">
-            <line x1={sx(cursor[0]) - 7} y1={sy(cursor[1])} x2={sx(cursor[0]) + 7} y2={sy(cursor[1])} stroke="var(--c-pred-a)" />
-            <line x1={sx(cursor[0])} y1={sy(cursor[1]) - 7} x2={sx(cursor[0])} y2={sy(cursor[1]) + 7} stroke="var(--c-pred-a)" />
-          </g>
-        ) : null}
+        <g clipPath={`url(#${clipId})`}>
+          {showSupport && state.reference.length > 1 ? (
+            <>
+              <SupportEllipses points={state.reference} k={state.k} color="var(--c-gt)" />
+              <SupportEllipses points={state.samplesA} k={state.k} color="var(--c-pred-a)" />
+              <SupportEllipses points={state.samplesB} k={state.k} color="var(--c-pred-b)" />
+            </>
+          ) : null}
+          <DistributionEllipse points={state.reference} color="var(--c-gt)" />
+          <DistributionEllipse points={state.samplesA} color="var(--c-pred-a)" />
+          <DistributionEllipse points={state.samplesB} color="var(--c-pred-b)" />
+          <PointMarks points={state.reference} layer="reference" />
+          <PointMarks points={state.samplesA} layer="A" />
+          <PointMarks points={state.samplesB} layer="B" />
+          {interactive ? (
+            <g aria-hidden="true">
+              <line x1={sx(cursor[0]) - 7} y1={sy(cursor[1])} x2={sx(cursor[0]) + 7} y2={sy(cursor[1])} stroke="var(--c-pred-a)" />
+              <line x1={sx(cursor[0])} y1={sy(cursor[1]) - 7} x2={sx(cursor[0])} y2={sy(cursor[1]) + 7} stroke="var(--c-pred-a)" />
+            </g>
+          ) : null}
+        </g>
       </svg>
       {interactive ? <p id="synth-keyboard-help" className="synth-keyboard-help">{t.keyboard}</p> : null}
       <style>{`

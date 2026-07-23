@@ -144,8 +144,8 @@ const METRIC_MEANINGS: Record<string, Record<Lang, string>> = {
     en: "Fraction of relevant images retrieved within the first rank",
   },
   vlmRecallAt3: {
-    ko: "상위 3개 안에 관련 영상이 있는지",
-    en: "Whether a relevant item appears in the top three",
+    ko: "상위 3개에서 회수한 전체 관련 영상의 비율",
+    en: "Fraction of all relevant images retrieved within the top three",
   },
   vlmMrr: {
     ko: "첫 관련 영상 순위의 역수",

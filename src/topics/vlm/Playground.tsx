@@ -28,7 +28,7 @@ const L = {
     removeLast: "마지막 항목 제거",
     reset: "빈 상태로 초기화",
     examples: "예시 불러오기",
-    metrics: "Live metrics",
+    metrics: "실시간 지표",
     waiting: "두 ranking을 완성하면 비교 metric이 열립니다.",
     relevance: "관련도 주석",
     predictionA: "예측 A",
@@ -234,6 +234,32 @@ export default function Playground() {
         b={{ name: t.predictionB }}
       />
       <span style={stepStyle}>{t.step[currentStage]}</span>
+      <section style={panelStyle}>
+        <h3 style={headingStyle}>{t.examples}</h3>
+        <div style={rowStyle} role="group" aria-label={t.examples}>
+          {VLM_PRESETS.map((preset) => {
+            const active = preset.id === activePresetId;
+            return (
+              <button
+                key={preset.id}
+                type="button"
+                aria-pressed={active}
+                style={buttonStyle(active)}
+                onClick={() => {
+                  setState(cloneState(preset.state));
+                  setActivePresetId(preset.id);
+                }}
+              >
+                <strong>{lang === "ko" ? preset.labelKo : preset.label}</strong>
+                <br />
+                <span style={noteStyle}>
+                  {lang === "ko" ? preset.descriptionKo : preset.description}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
 
       {currentStage === "query" ? (
         <section style={panelStyle}>
@@ -288,32 +314,6 @@ export default function Playground() {
               </div>
             </section>
 
-            <details style={panelStyle}>
-              <summary style={{ cursor: "pointer" }}>{t.examples}</summary>
-              <div style={rowStyle}>
-                {VLM_PRESETS.map((preset) => {
-                  const active = preset.id === activePresetId;
-                  return (
-                    <button
-                      key={preset.id}
-                      type="button"
-                      aria-pressed={active}
-                      style={buttonStyle(active)}
-                      onClick={() => {
-                        setState(cloneState(preset.state));
-                        setActivePresetId(preset.id);
-                      }}
-                    >
-                      <strong>{lang === "ko" ? preset.labelKo : preset.label}</strong>
-                      <br />
-                      <span style={noteStyle}>
-                        {lang === "ko" ? preset.descriptionKo : preset.description}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </details>
           </div>
 
           <section className="vlm-pg-results" style={panelStyle}>
@@ -334,30 +334,7 @@ export default function Playground() {
             )}
           </section>
         </div>
-      ) : (
-        <details style={panelStyle}>
-          <summary style={{ cursor: "pointer" }}>{t.examples}</summary>
-          <div style={rowStyle}>
-            {VLM_PRESETS.map((preset) => (
-              <button
-                key={preset.id}
-                type="button"
-                style={buttonStyle()}
-                onClick={() => {
-                  setState(cloneState(preset.state));
-                  setActivePresetId(preset.id);
-                }}
-              >
-                <strong>{lang === "ko" ? preset.labelKo : preset.label}</strong>
-                <br />
-                <span style={noteStyle}>
-                  {lang === "ko" ? preset.descriptionKo : preset.description}
-                </span>
-              </button>
-            ))}
-          </div>
-        </details>
-      )}
+      ) : null}
     </div>
   );
 }

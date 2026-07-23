@@ -47,6 +47,7 @@ describe("VLM retrieval metrics", () => {
     const state: VlmRetrievalState = {
       queryLabel: { ko: "질의", en: "query" },
       queryCues: [],
+      queryVisual: "opacity",
       queryEmbedding: [1, 0],
       items: [
         {
@@ -65,5 +66,42 @@ describe("VLM retrieval metrics", () => {
     );
     expect(scoreVlmRanking(state, ["missing", "relevant", "relevant"]))
       .toEqual(scoreVlmRanking(state, ["relevant"]));
+  });
+
+  it("uses the full judged corpus as the denominator for a partial ranking", () => {
+    const state: VlmRetrievalState = {
+      queryLabel: { ko: "질의", en: "query" },
+      queryCues: [],
+      queryVisual: "opacity",
+      queryEmbedding: [1, 0],
+      items: [
+        {
+          id: "top",
+          label: { ko: "상위", en: "top" },
+          relevance: 3,
+          embedding: [1, 0],
+        },
+        {
+          id: "missing",
+          label: { ko: "누락", en: "missing" },
+          relevance: 2,
+          embedding: [0.8, 0.2],
+        },
+        {
+          id: "irrelevant",
+          label: { ko: "무관", en: "irrelevant" },
+          relevance: 0,
+          embedding: [0, 1],
+        },
+      ],
+      rankingA: ["top"],
+      rankingB: [],
+    };
+
+    const scores = scoreVlmRanking(state, state.rankingA);
+    expect(scores.recallAt1).toBe(0.5);
+    expect(scores.recallAt3).toBe(0.5);
+    expect(scores.averagePrecision).toBe(0.5);
+    expect(scores.ndcgAt3).toBeLessThan(1);
   });
 });

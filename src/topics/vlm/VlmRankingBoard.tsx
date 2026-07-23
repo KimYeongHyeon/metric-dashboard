@@ -6,9 +6,9 @@ type Side = "A" | "B";
 
 const L = {
   ko: {
-    query: "Query image cues",
-    predictionA: "예측 A ranking",
-    predictionB: "예측 B ranking",
+    query: "질의 영상 단서",
+    predictionA: "예측 A 순위",
+    predictionB: "예측 B 순위",
     empty: "아직 항목이 없습니다.",
     up: "위로 이동",
     down: "아래로 이동",
@@ -36,8 +36,15 @@ const BOARD_CSS = `
 .vlm-ranking-grid-compact {
   grid-template-columns: minmax(0, 1fr);
 }
+.vlm-ranking-grid-compact svg[data-query-visual] {
+  display: block;
+  max-width: 360px;
+  margin-inline: auto;
+}
+.vlm-move-button { min-width: 32px; min-height: 32px; }
 @media (max-width: 760px) {
   .vlm-ranking-grid { grid-template-columns: minmax(0, 1fr); }
+  .vlm-move-button { min-width: 44px; min-height: 44px; }
 }
 `;
 
@@ -159,17 +166,47 @@ function localized(text: { readonly ko: string; readonly en: string }, lang: Lan
   return text[lang];
 }
 
+function QueryCueMarks({
+  visual,
+}: {
+  visual: VlmRetrievalState["queryVisual"];
+}) {
+  if (visual === "no-pneumothorax") {
+    return (
+      <g data-query-mark="no-pneumothorax" fill="none" stroke="var(--c-gt)" strokeWidth="4">
+        <path d="M45 34 C35 48 35 69 43 79" />
+        <path d="M135 34 C145 48 145 69 137 79" />
+      </g>
+    );
+  }
+  if (visual === "bilateral-effusion") {
+    return (
+      <g data-query-mark="bilateral-effusion" fill="var(--c-gt)" fillOpacity="0.62">
+        <path d="M36 75 Q54 88 70 75 L68 88 Q52 98 40 88 Z" />
+        <path d="M144 75 Q126 88 110 75 L112 88 Q128 98 140 88 Z" />
+      </g>
+    );
+  }
+  return <circle data-query-mark="opacity" cx="122" cy="68" r="9" fill="var(--c-gt)" fillOpacity="0.72" />;
+}
+
 function QueryPanel({ state, lang }: { state: VlmRetrievalState; lang: Lang }) {
   const t = L[lang];
   return (
     <section style={panelStyle}>
       <h3 style={headingStyle("var(--c-gt-text)")}>{t.query}</h3>
-      <svg width="100%" viewBox="0 0 180 110" role="img" aria-label={t.visual}>
+      <svg
+        width="100%"
+        viewBox="0 0 180 110"
+        role="img"
+        aria-label={t.visual}
+        data-query-visual={state.queryVisual}
+      >
         <rect x="1" y="1" width="178" height="108" rx="8" fill="var(--c-surface)" stroke="var(--c-border)" />
         <path d="M52 24 C30 38 28 84 58 92 C72 82 74 42 62 27 Z" fill="none" stroke="var(--c-gt)" strokeWidth="3" />
         <path d="M128 24 C150 38 152 84 122 92 C108 82 106 42 118 27 Z" fill="none" stroke="var(--c-gt)" strokeWidth="3" />
         <line x1="90" y1="18" x2="90" y2="94" stroke="var(--c-border)" strokeDasharray="4 4" />
-        <circle cx="122" cy="68" r="9" fill="var(--c-gt)" fillOpacity="0.72" />
+        <QueryCueMarks visual={state.queryVisual} />
       </svg>
       <p style={queryLabelStyle}>{localized(state.queryLabel, lang)}</p>
       <div style={cueListStyle}>
@@ -220,6 +257,7 @@ function RankingPanel({
                 <span style={controlsStyle}>
                   <button
                     type="button"
+                    className="vlm-move-button"
                     style={moveButtonStyle}
                     aria-label={`${localized(item.label, lang)}: ${t.up}`}
                     disabled={index === 0}
@@ -229,6 +267,7 @@ function RankingPanel({
                   </button>
                   <button
                     type="button"
+                    className="vlm-move-button"
                     style={moveButtonStyle}
                     aria-label={`${localized(item.label, lang)}: ${t.down}`}
                     disabled={index === items.length - 1}

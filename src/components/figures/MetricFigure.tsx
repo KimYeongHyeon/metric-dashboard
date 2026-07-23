@@ -158,6 +158,10 @@ const frameStyle: React.CSSProperties = {
   overflowX: "auto",
 };
 
+const FIGURE_CSS = `
+.vlm-metric-figure { min-width:520px; }
+`;
+
 const captionStyle: React.CSSProperties = {
   margin: 0,
   fontFamily: "var(--font-ui)",
@@ -176,6 +180,7 @@ export function MetricFigure({ figure }: MetricFigureProps) {
   }
   return (
     <figure style={frameStyle}>
+      <style>{FIGURE_CSS}</style>
       <figcaption style={captionStyle}>{L[lang].caption}</figcaption>
       <Figure />
     </figure>

@@ -13,8 +13,12 @@ function relevantCount(relevance: readonly number[]): number {
   return relevance.filter((value) => value > 0).length;
 }
 
-export function recallAtK(relevance: readonly number[], k: number): number {
-  const total = relevantCount(relevance);
+export function recallAtK(
+  relevance: readonly number[],
+  k: number,
+  totalRelevant = relevantCount(relevance),
+): number {
+  const total = Math.max(0, totalRelevant);
   if (total === 0 || k <= 0) return 0;
   return relevantCount(relevance.slice(0, k)) / total;
 }
@@ -24,8 +28,11 @@ export function reciprocalRank(relevance: readonly number[]): number {
   return first === -1 ? 0 : 1 / (first + 1);
 }
 
-export function averagePrecision(relevance: readonly number[]): number {
-  const total = relevantCount(relevance);
+export function averagePrecision(
+  relevance: readonly number[],
+  totalRelevant = relevantCount(relevance),
+): number {
+  const total = Math.max(0, totalRelevant);
   if (total === 0) return 0;
   let hits = 0;
   let sum = 0;
@@ -44,8 +51,12 @@ function discountedGain(relevance: readonly number[], k: number): number {
   );
 }
 
-export function ndcgAtK(relevance: readonly number[], k: number): number {
-  const ideal = [...relevance].sort((a, b) => b - a);
+export function ndcgAtK(
+  relevance: readonly number[],
+  k: number,
+  judgedRelevance: readonly number[] = relevance,
+): number {
+  const ideal = [...judgedRelevance].sort((a, b) => b - a);
   const idealGain = discountedGain(ideal, k);
   return idealGain === 0 ? 0 : discountedGain(relevance, k) / idealGain;
 }
@@ -90,13 +101,15 @@ export function scoreVlmRanking(
 ): VlmMetricValues {
   const items = orderedItems(state, ranking);
   const relevance = items.map((item) => item.relevance);
+  const judgedRelevance = state.items.map((item) => item.relevance);
+  const totalRelevant = relevantCount(judgedRelevance);
   const first = items[0];
   return {
-    recallAt1: recallAtK(relevance, 1),
-    recallAt3: recallAtK(relevance, 3),
+    recallAt1: recallAtK(relevance, 1, totalRelevant),
+    recallAt3: recallAtK(relevance, 3, totalRelevant),
     mrr: reciprocalRank(relevance),
-    averagePrecision: averagePrecision(relevance),
-    ndcgAt3: ndcgAtK(relevance, 3),
+    averagePrecision: averagePrecision(relevance, totalRelevant),
+    ndcgAt3: ndcgAtK(relevance, 3, judgedRelevance),
     clipScore: first ? clipScore(state.queryEmbedding, first.embedding) : 0,
   };
 }

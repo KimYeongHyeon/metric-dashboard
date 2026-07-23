@@ -70,13 +70,18 @@ const SHELL_CSS = `
 .app-sidebar { width: 264px; height: 100%; overflow-y: auto; border-right: 1px solid var(--border-secondary); }
 .app-main { overflow: hidden; height: 100%; }
 .app-body { overflow-y: auto; padding: 28px 32px; }
+.app-title-row { display:flex; align-items:center; justify-content:space-between; gap:var(--space-3); }
+.app-title-actions { display:flex; align-items:center; gap:var(--space-3); }
 .app-shell ::-webkit-scrollbar { width: 10px; height: 10px; }
 .app-shell ::-webkit-scrollbar-thumb { background: var(--border-primary); border-radius: 999px; border: 3px solid transparent; background-clip: padding-box; }
 @media (max-width: 720px) {
   .app-shell { grid-template-columns: 1fr; height: auto; min-height: 100svh; }
-  .app-sidebar { width: 100%; min-width: 0; height: auto; max-height: 38vh; border-right: none; border-bottom: 1px solid var(--border-secondary); }
+  .app-sidebar { width: 100%; min-width: 0; height: auto; max-height: none; overflow: visible; border-right: none; border-bottom: 1px solid var(--border-secondary); }
   .app-main { overflow: visible; height: auto; }
   .app-body { padding: var(--space-4); overflow-y: visible; }
+}
+@media (max-width: 520px) {
+  .app-title-row { align-items:flex-start; flex-direction:column; }
 }
 `;
 
@@ -131,13 +136,6 @@ const footerLinkStyle: React.CSSProperties = {
   color: "var(--text-brand-tertiary)",
   textDecoration: "underline",
   textUnderlineOffset: "2px",
-};
-
-const titleRowStyle: React.CSSProperties = {
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "space-between",
-  gap: "var(--space-3)",
 };
 
 const titleGroupStyle: React.CSSProperties = {
@@ -290,12 +288,12 @@ function App() {
       <Sidebar topics={topics} activeId={topic.id} onSelect={setSelectedId} credit={topicCredit(topic.id)} />
       <main className="app-main" style={mainStyle}>
         <header style={headerStyle}>
-          <div style={titleRowStyle}>
+          <div className="app-title-row">
             <div style={titleGroupStyle}>
               <h1 style={titleStyle}>{title}</h1>
               <span style={groupTagStyle}>{GROUP_LABELS[lang][topic.group]}</span>
             </div>
-            <div style={{ display: "flex", alignItems: "center", gap: "var(--space-3)" }}>
+            <div className="app-title-actions">
               <LanguageToggle />
               <ThemeToggle />
             </div>

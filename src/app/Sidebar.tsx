@@ -9,9 +9,11 @@
  * All visual values come from the design-system token custom properties.
  */
 
+import { useState } from "react";
 import type { Topic, TopicGroup } from "../types/topic";
 import { GROUPS } from "./groups";
 import { useT } from "../i18n/messages";
+import { useLang } from "../i18n/LanguageContext";
 
 interface SidebarProps {
   topics: Topic[];
@@ -69,10 +71,6 @@ const brandSubStyle: React.CSSProperties = {
 
 const groupsStyle: React.CSSProperties = {
   padding: "6px 12px",
-  display: "flex",
-  flexDirection: "column",
-  gap: "20px",
-  overflowY: "auto",
 };
 
 const groupStyle: React.CSSProperties = {
@@ -152,6 +150,36 @@ const creditStyle: React.CSSProperties = {
   color: "var(--text-quaternary)",
 };
 
+const menuButtonStyle: React.CSSProperties = {
+  width: 44,
+  height: 44,
+  alignItems: "center",
+  justifyContent: "center",
+  marginLeft: "auto",
+  background: "var(--bg-secondary)",
+  border: "1px solid var(--border-secondary)",
+  borderRadius: "var(--radius-md)",
+  color: "var(--text-primary)",
+  fontFamily: "var(--font-ui)",
+  fontSize: 20,
+  cursor: "pointer",
+};
+
+const SIDEBAR_CSS = `
+.sidebar-menu-toggle { display:none; }
+.sidebar-groups { display:flex; flex-direction:column; gap:20px; overflow-y:auto; }
+@media (max-width:720px) {
+  .sidebar-menu-toggle { display:inline-flex; }
+  .sidebar-groups, .sidebar-credit { display:none; }
+  .app-sidebar[data-mobile-open="true"] .sidebar-groups {
+    display:flex;
+    max-height:65vh;
+    border-top:1px solid var(--border-secondary);
+  }
+  .app-sidebar[data-mobile-open="true"] .sidebar-credit { display:block; }
+}
+`;
+
 /** Topics belonging to one group, preserving the incoming order. */
 function topicsForGroup(topics: Topic[], group: TopicGroup): Topic[] {
   return topics.filter((t) => t.group === group);
@@ -196,16 +224,60 @@ function TopicIcon({ id }: { id: string }) {
 
 export function Sidebar({ topics, activeId, onSelect, credit }: SidebarProps) {
   const t = useT();
+  const { lang } = useLang();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const menuLabel = lang === "ko"
+    ? mobileOpen ? "주제 메뉴 닫기" : "주제 메뉴 열기"
+    : mobileOpen ? "Close topic menu" : "Open topic menu";
   return (
-    <nav aria-label="Topics" className="app-sidebar" style={navStyle}>
+    <nav
+      aria-label="Topics"
+      className="app-sidebar"
+      data-mobile-open={mobileOpen}
+      style={navStyle}
+    >
+      <style>{SIDEBAR_CSS}</style>
       <div style={brandStyle}>
         <span style={brandMarkStyle}>M</span>
         <div>
           <div style={brandTitleStyle}>지표 대시보드</div>
           <div style={brandSubStyle}>Metrics Reloaded</div>
         </div>
+        <button
+          type="button"
+          className="sidebar-menu-toggle"
+          style={menuButtonStyle}
+          aria-expanded={mobileOpen}
+          aria-controls="topic-menu"
+          aria-label={menuLabel}
+          onClick={() => setMobileOpen((open) => !open)}
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            {mobileOpen ? (
+              <>
+                <path d="M4 4 L16 16" />
+                <path d="M16 4 L4 16" />
+              </>
+            ) : (
+              <>
+                <path d="M3 5 H17" />
+                <path d="M3 10 H17" />
+                <path d="M3 15 H17" />
+              </>
+            )}
+          </svg>
+        </button>
       </div>
-      <div style={groupsStyle}>
+      <div id="topic-menu" className="sidebar-groups" style={groupsStyle}>
         {GROUPS.map((group) => {
           const groupTopics = topicsForGroup(topics, group.id);
           if (groupTopics.length === 0) {
@@ -225,7 +297,10 @@ export function Sidebar({ topics, activeId, onSelect, credit }: SidebarProps) {
                         type="button"
                         disabled={!isAvailable}
                         aria-current={isActive ? "page" : undefined}
-                        onClick={() => onSelect(topic.id)}
+                        onClick={() => {
+                          onSelect(topic.id);
+                          setMobileOpen(false);
+                        }}
                         style={itemStyle(isActive, isAvailable)}
                       >
                         <span style={itemLabelStyle}>
@@ -242,7 +317,7 @@ export function Sidebar({ topics, activeId, onSelect, credit }: SidebarProps) {
           );
         })}
       </div>
-      {credit && <div style={creditStyle}>{credit}</div>}
+      {credit && <div className="sidebar-credit" style={creditStyle}>{credit}</div>}
     </nav>
   );
 }
