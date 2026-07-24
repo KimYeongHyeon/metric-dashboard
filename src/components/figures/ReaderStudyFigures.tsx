@@ -11,7 +11,7 @@ const FIGURE_CSS = `
   display: block;
   width: 100%;
   height: auto;
-  font-family: var(--font-ui);
+  font-family: var(--font-mono);
 }
 .reader-metric-figure .title {
   fill: var(--c-text);
@@ -37,6 +37,31 @@ const FIGURE_CSS = `
 .reader-metric-figure .legend {
   font-size: var(--text-xs);
   font-weight: 600;
+}
+
+@media (max-width: 520px) {
+  .reader-metric-figure {
+    height: auto !important;
+    max-height: 234px !important;
+  }
+  .reader-metric-figure .title {
+    font-size: 24px;
+  }
+  .reader-metric-figure .subtitle {
+    font-size: 20px;
+  }
+  .reader-metric-figure .axis {
+    font-size: 22px;
+  }
+  .reader-metric-figure .label {
+    font-size: 24px;
+  }
+  .reader-metric-figure .value {
+    font-size: 24px;
+  }
+  .reader-metric-figure .legend {
+    font-size: 20px;
+  }
 }
 `;
 
@@ -93,6 +118,8 @@ export function ReaderDiagnosticFigure() {
   const sample = state("sensitivity-specificity");
   const unaided = readerConditionMetrics(sample, "unaided");
   const assisted = readerConditionMetrics(sample, "assisted");
+  const barStart = 220;
+  const barWidth = 340;
   const rows = [
     { label: "Sensitivity", y: 126, a: unaided.sensitivity, b: assisted.sensitivity },
     { label: "Specificity", y: 206, a: unaided.specificity, b: assisted.specificity },
@@ -124,13 +151,13 @@ export function ReaderDiagnosticFigure() {
       {rows.map((row) => (
         <g key={row.label}>
           <text className="label" x="20" y={row.y + 22}>{row.label}</text>
-          <rect x="160" y={row.y} width={xRatio(row.a) - 160} height="22" rx="4" fill="var(--c-pred-a)" fillOpacity=".72" />
-          <rect x="160" y={row.y + 28} width={xRatio(row.b) - 160} height="22" rx="4" fill="var(--c-pred-b)" fillOpacity=".72" />
-          <text className="value" x={xRatio(row.a) + 7} y={row.y + 16}>{row.a.toFixed(2)}</text>
-          <text className="value" x={xRatio(row.b) + 7} y={row.y + 44}>{row.b.toFixed(2)}</text>
+          <rect x={barStart} y={row.y} width={xRatio(row.a, barStart, barWidth) - barStart} height="22" rx="4" fill="var(--c-pred-a)" fillOpacity=".72" />
+          <rect x={barStart} y={row.y + 28} width={xRatio(row.b, barStart, barWidth) - barStart} height="22" rx="4" fill="var(--c-pred-b)" fillOpacity=".72" />
+          <text className="value" x={xRatio(row.a, barStart, barWidth) + 7} y={row.y + 16}>{row.a.toFixed(2)}</text>
+          <text className="value" x={xRatio(row.b, barStart, barWidth) + 7} y={row.y + 44}>{row.b.toFixed(2)}</text>
         </g>
       ))}
-      <RatioAxis y={262} />
+      <RatioAxis y={262} start={barStart} width={barWidth} />
     </FigureShell>
   );
 }

@@ -5041,7 +5041,7 @@ Pair with Automation-bias rate and AI acceptance rate so beneficial and harmful 
 ### Formula
 
 ```math
-\mathrm{Bias\ Rate}=\frac{N(U=Y,\ A\neq Y)}{N(U=Y)},\quad \mathrm{Acceptance}=\frac{N(U\neq AI,\ A=AI)}{N(U\neq AI)}
+\begin{aligned}\mathrm{Bias\ Rate}&=\frac{N(U=Y,\ A\neq Y)}{N(U=Y)}\\\mathrm{Acceptance}&=\frac{N(U\neq AI,\ A=AI)}{N(U\neq AI)}\end{aligned}
 ```
 
 ### 한국어

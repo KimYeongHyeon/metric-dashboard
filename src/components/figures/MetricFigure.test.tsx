@@ -16,6 +16,8 @@ describe("MetricFigure", () => {
     const { container } = renderFigure("dice");
 
     expect(container.querySelector("svg")).not.toBeNull();
+    expect(container.querySelector("[data-figure-style=iou]")).not.toBeNull();
+    expect(container.querySelector("[data-figure=dice]")).not.toBeNull();
   });
 
   it("renders nothing for an unknown figure key", () => {

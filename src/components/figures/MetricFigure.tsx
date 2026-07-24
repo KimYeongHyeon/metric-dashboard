@@ -1,11 +1,11 @@
 /**
  * MetricFigure — dispatches a figure key to its static example component.
  *
- * Every figure key declared in the figure contract (SEG + DET) maps to a
+ * Every figure key declared in the figure contract maps to a
  * default-exported component under this directory. A known key renders that
- * component wrapped in a small token-styled frame carrying an "example / 예시"
- * caption (bilingual via useLang). An unknown or undefined key renders nothing,
- * so callers can pass an optional section.figure straight through.
+ * component inside the IoU-derived canonical figure frame. An unknown or
+ * undefined key renders nothing, so callers can pass an optional section.figure
+ * straight through.
  */
 
 import type { ComponentType } from "react";
@@ -185,22 +185,74 @@ const frameStyle: React.CSSProperties = {
   display: "flex",
   flexDirection: "column",
   gap: "var(--space-2)",
-  padding: "14px 16px",
-  background: "var(--bg-secondary)",
-  border: "1px solid var(--border-secondary)",
+  padding: "var(--space-4)",
+  background: "var(--c-surface-2)",
+  border: "1px solid var(--c-border)",
   borderRadius: "var(--radius-xl)",
-  overflowX: "auto",
+  overflow: "hidden",
 };
 
 const FIGURE_CSS = `
-.vlm-metric-figure { min-width:520px; }
+.metric-figure-visual {
+  display:grid;
+  place-items:stretch center;
+  width:100%;
+  min-width:0;
+  color:var(--c-text-dim);
+  font-family:var(--font-mono);
+  font-size:var(--text-xs);
+  line-height:1.35;
+}
+
+/* IoUFigure is the canonical visual reference: a compact 234px stage, mono
+   labels, flat token-only marks, and no slide-like overflow. Domain-specific
+   geometry stays inside each figure; the shared stage keeps their tone equal. */
+.metric-figure-visual > svg,
+.metric-figure-visual > .risk-native-figure > svg,
+.metric-figure-visual .synth-plot-compact > svg {
+  display:block;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:none !important;
+  height:234px !important;
+  min-height:0 !important;
+  max-height:234px !important;
+  font-family:var(--font-mono) !important;
+}
+
+.metric-figure-visual svg text {
+  font-family:var(--font-mono) !important;
+}
+
+.metric-figure-visual .risk-native-svg {
+  aspect-ratio:auto !important;
+}
+
+.metric-figure-visual .risk-native-legend,
+.metric-figure-visual .synth-legend,
+.metric-figure-visual .synth-keyboard-help,
+.metric-figure-visual > div > p {
+  font-family:var(--font-mono) !important;
+  font-size:var(--text-xs) !important;
+}
+
+.metric-figure-visual .vlm-metric-figure {
+  min-width:0 !important;
+}
+
+@media (max-width: 520px) {
+  .metric-figure-visual > .reader-metric-figure {
+    height:auto !important;
+    max-height:234px !important;
+  }
+}
 `;
 
 const captionStyle: React.CSSProperties = {
   margin: 0,
-  fontFamily: "var(--font-ui)",
+  fontFamily: "var(--font-mono)",
   fontSize: "var(--text-xs)",
-  fontWeight: 600,
+  fontWeight: 500,
   textTransform: "uppercase",
   letterSpacing: 0,
   color: "var(--text-quaternary)",
@@ -213,10 +265,12 @@ export function MetricFigure({ figure }: MetricFigureProps) {
     return null;
   }
   return (
-    <figure style={frameStyle}>
+    <figure style={frameStyle} data-figure-style="iou">
       <style>{FIGURE_CSS}</style>
       <figcaption style={captionStyle}>{L[lang].caption}</figcaption>
-      <Figure />
+      <div className="metric-figure-visual" data-figure={figure}>
+        <Figure />
+      </div>
     </figure>
   );
 }

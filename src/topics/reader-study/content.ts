@@ -61,7 +61,7 @@ export const readerStudyLearn: LearnContent = {
       id: "automation-bias-rate",
       title: "Automation-bias rate / AI acceptance",
       formula:
-        "\\mathrm{Bias\\ Rate}=\\frac{N(U=Y,\\ A\\neq Y)}{N(U=Y)},\\quad \\mathrm{Acceptance}=\\frac{N(U\\neq AI,\\ A=AI)}{N(U\\neq AI)}",
+        "\\begin{aligned}\\mathrm{Bias\\ Rate}&=\\frac{N(U=Y,\\ A\\neq Y)}{N(U=Y)}\\\\\\mathrm{Acceptance}&=\\frac{N(U\\neq AI,\\ A=AI)}{N(U\\neq AI)}\\end{aligned}",
       figure: "reader-automation-bias",
       meaning:
         "Automation-bias rate counts initially correct decisions that become wrong after assistance, while AI acceptance asks how often readers follow the AI when they initially disagree.",

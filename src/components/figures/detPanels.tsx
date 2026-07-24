@@ -143,7 +143,7 @@ export function SvgWarnMark({ x, y, fill = "var(--c-warn)" }: { x: number; y: nu
   return (
     <g aria-hidden="true">
       <path d={`M ${x} ${y - 11} l 6 11 l -12 0 z`} fill="none" stroke={fill} strokeWidth={1.5} strokeLinejoin="round" />
-      <text x={x} y={y - 1} fill={fill} textAnchor="middle" fontSize="8">!</text>
+      <text x={x} y={y - 1} fill="var(--c-warn-text)" textAnchor="middle" fontSize="8">!</text>
     </g>
   );
 }

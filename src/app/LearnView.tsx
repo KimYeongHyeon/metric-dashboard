@@ -80,6 +80,14 @@ const formulaStyle: React.CSSProperties = {
   color: "var(--text-primary)",
 };
 
+const LEARN_VIEW_CSS = `
+@media (max-width: 520px) {
+  .metric-formula .katex-display {
+    font-size: 0.75em;
+  }
+}
+`;
+
 const meaningStyle: React.CSSProperties = {
   margin: 0,
   fontSize: "var(--text-sm)",
@@ -297,6 +305,7 @@ function Section({
       <h3 style={titleStyle}>{section.title}</h3>
       {section.formula && (
         <div
+          className="metric-formula"
           style={formulaStyle}
           // KaTeX output is generated locally from trusted content with
           // throwOnError disabled, so injection is safe here.
@@ -431,6 +440,7 @@ export function LearnView({ topic }: LearnViewProps) {
   }
   return (
     <div style={rootStyle}>
+      <style>{LEARN_VIEW_CSS}</style>
       <p style={introStyle}>{learn.intro}</p>
       {learn.sections.map((section) => (
         <Section

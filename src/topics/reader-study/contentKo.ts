@@ -61,7 +61,7 @@ export const readerStudyLearnKo: LearnContent = {
       id: "automation-bias-rate",
       title: "Automation-bias rate / AI acceptance",
       formula:
-        "\\mathrm{Bias\\ Rate}=\\frac{N(U=Y,\\ A\\neq Y)}{N(U=Y)},\\quad \\mathrm{Acceptance}=\\frac{N(U\\neq AI,\\ A=AI)}{N(U\\neq AI)}",
+        "\\begin{aligned}\\mathrm{Bias\\ Rate}&=\\frac{N(U=Y,\\ A\\neq Y)}{N(U=Y)}\\\\\\mathrm{Acceptance}&=\\frac{N(U\\neq AI,\\ A=AI)}{N(U\\neq AI)}\\end{aligned}",
       figure: "reader-automation-bias",
       meaning:
         "Automation-bias rate는 처음에 맞았지만 AI 보조 후 틀린 판단으로 바뀐 비율이고, AI acceptance는 판독자와 AI가 처음 불일치했을 때 최종적으로 AI를 따른 비율입니다.",

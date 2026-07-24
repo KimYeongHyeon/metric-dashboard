@@ -96,6 +96,59 @@ three views** with the **same shape**. When you add a topic, match these exactly
   `ScenariosView` `GALLERY_GRID_CSS`). This is the fix-pattern for both the mobile
   layout and the per-theme credit color.
 
+### Figure grammar — IoU is the canonical visual reference
+
+Every Learn, Playground, and Scenario figure must look like part of this app.
+The source deck supplies the **evidence and teaching point**, not the visual
+style. Open `src/components/figures/IouFigure.tsx` before creating or revising a
+figure; its compact stage, typography, semantic colors, panel hierarchy, and
+warning treatment are the reference implementation. `MetricFigure` applies the
+shared IoU-derived chrome to every registered Learn figure.
+
+- **Rebuild by default:** recreate PPT charts and diagrams as app-native SVG,
+  canvas, or HTML. Use a raster source image only when the pixels themselves are
+  evidence (for example, a clinical image), then use `object-fit: contain` plus a
+  visible caption/source. Never bake labels into a replacement screenshot.
+- **One figure, one claim:** remove decorative bars, unexplained shapes, duplicated
+  messages, and large dead areas. A figure must make its teaching point clear
+  without requiring the reader to reverse-engineer the encoding.
+- **Use the shared frame:** `MetricFigure` owns the surface, border, radius,
+  caption, outer padding, mono label face, and compact **234px desktop visual
+  stage**. Do not add another card-like frame inside it. On screens at or below
+  520px, a wide chart may collapse to its intrinsic aspect-ratio height (capped
+  at 234px) when that removes letterboxing and keeps labels readable. Internal
+  spacing follows the existing `--space-*` 4/8px rhythm.
+- **Copy the IoU hierarchy:** when a metric has a known failure mode, use the
+  IoU pattern of a neutral/typical view beside a clearly marked misleading view,
+  separated by a thin `--c-border` divider. Use `SvgPanelCaption` and
+  `SvgWarnMark` instead of inventing new badges or alert styles. A chart that
+  cannot sensibly use two panels may keep a single plot, but it still uses the
+  same compact stage, mono labels, flat marks, and warning treatment.
+- **Use fixed semantic color roles:** observed/ground truth = `--c-gt`,
+  comparison A = `--c-pred-a`, comparison B = `--c-pred-b`, and
+  error/disagreement = `--c-warn`. Do not carry a source deck's palette into the
+  product. Marks use raw data colors; every label uses the matching `-text`
+  token.
+- **Make comparisons measurable:** compared marks share one baseline and scale.
+  Show ticks, values, or both; equal displayed values must have equal geometry.
+  Values and marks come from the same engine result. A colored bar with no scale
+  or value is not an acceptable figure.
+- **Explain the encoding:** two or more colors, line styles, or shapes require a
+  compact legend. Titles, axis labels, captions, and callouts must name the
+  quantity and unit rather than repeat a generic section heading.
+- **Keep typography native:** figure labels and numerals use `--font-mono` at
+  `--text-xs`, matching IoU; surrounding prose remains `--font-ui`. Preserve a
+  readable hierarchy at desktop and 390px; do not shrink an entire SVG until its
+  labels become smaller than the surrounding UI.
+- **Responsive and accessible:** use a stable `viewBox`, preserve containment,
+  support ko/en and light/dark, and provide a bilingual `aria-label`. No clipped
+  formulas, labels, legends, or accidental page-level horizontal scroll.
+- **Verify the picture, not just the component:** capture each new figure at
+  desktop and 390px, exercise any data-changing interaction, and check that
+  labels, scales, legends, and marks still agree. The final UIUX audit treats
+  overlap, unreadable mobile type, decorative ambiguity, and data/geometry
+  mismatch as P1 defects.
+
 ---
 
 ## 4. Engine purity & correctness
@@ -150,8 +203,10 @@ three views** with the **same shape**. When you add a topic, match these exactly
 2. **Content:** `content.ts` + `contentKo.ts` (intro + MetricSections with
    formula/figure/meaning/features ✓/caveats ⚠️/miniSim/complements). Linkify
    metric mentions; keep tokens byte-identical.
-3. **Figures:** SVG figures using tokens; **text fills use `-text` variants**,
-   shape fills use the raw bright vars.
+3. **Figures:** follow the complete **Figure grammar** above: app-native visual,
+   one claim, shared frame, semantic colors, common scale, explicit values/legend,
+   engine-backed geometry, readable mobile type. **Text fills use `-text`
+   variants**; shape fills use the raw bright vars.
 4. **Playground:** boots empty, guided draw-from-scratch flow, **a preset ROW**
    (`<topic>/presets.ts` with several scenes + `presets.test.ts` verifying counts
    against the engine), live metrics, thesis banner. No grade words.
