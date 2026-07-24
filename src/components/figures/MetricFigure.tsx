@@ -86,6 +86,15 @@ import {
   RiskIbsFigure,
   RiskTimeAucFigure,
 } from "./RiskPredictionFigures";
+import {
+  ReaderAgreementFigure,
+  ReaderAutomationBiasFigure,
+  ReaderCorrectionFigure,
+  ReaderDiagnosticFigure,
+  ReaderMrmcFigure,
+  ReaderTimeFigure,
+  ReaderWorkloadFigure,
+} from "./ReaderStudyFigures";
 
 interface MetricFigureProps {
   /** Figure key from the contract; unknown/undefined renders nothing. */
@@ -158,6 +167,13 @@ const FIGURES: Record<string, ComponentType> = {
   "risk-ibs": RiskIbsFigure,
   "risk-dca": RiskDcaFigure,
   "risk-guardrail": RiskGuardrailFigure,
+  "reader-diagnostic": ReaderDiagnosticFigure,
+  "reader-correction": ReaderCorrectionFigure,
+  "reader-automation-bias": ReaderAutomationBiasFigure,
+  "reader-time": ReaderTimeFigure,
+  "reader-agreement": ReaderAgreementFigure,
+  "reader-mrmc": ReaderMrmcFigure,
+  "reader-workload": ReaderWorkloadFigure,
 };
 
 const L = {

@@ -98,6 +98,23 @@ export interface RiskPredictionState {
   readonly threshold: number;
 }
 
+export interface ReaderStudyReading {
+  readerId: string;
+  caseId: string;
+  actual: BinaryClass;
+  ai: BinaryClass;
+  unaided: BinaryClass;
+  assisted: BinaryClass;
+  unaidedTimeSec: number;
+  assistedTimeSec: number;
+  unaidedWorkload: number;
+  assistedWorkload: number;
+}
+
+export interface ReaderStudyState {
+  readings: ReaderStudyReading[];
+}
+
 export interface EngineState {
   grid: Grid;
   gt: Shape[];
@@ -116,6 +133,7 @@ export interface EngineState {
   vlmRetrieval?: VlmRetrievalState;
   synthesis?: SynthesisComparisonState;
   riskPrediction?: RiskPredictionState;
+  readerStudy?: ReaderStudyState;
   policy: DegeneratePolicy;
   nsdToleranceMm?: number;
 }

@@ -11,6 +11,7 @@ describe("topicRegistry", () => {
     expect(available).toEqual([
       "classification",
       "detection",
+      "reader-study",
       "regression",
       "report-generation",
       "risk-prediction",

@@ -115,7 +115,10 @@ const SYNTHESIS_CREDIT = "리더: 한연규 · 보조: 김도예, 정윤성";
 const VLM_CREDIT = "리더: 민다빈";
 const RISK_PREDICTION_CREDIT = "Dayeon Lee · Juna Jung · Changi Kim";
 
-function topicCredit(topicId: string): string {
+function topicCredit(topicId: string): string | undefined {
+  if (topicId === "reader-study") {
+    return undefined;
+  }
   if (topicId === "report-generation") {
     return REPORT_GENERATION_CREDIT;
   }

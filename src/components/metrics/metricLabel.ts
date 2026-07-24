@@ -50,6 +50,11 @@ const KO_METRIC_LABELS: Record<string, string> = {
   kid: "KID",
   generativePrecision: "Generative Precision",
   generativeRecall: "Generative Recall",
+  readerSensitivity: "민감도",
+  readerSpecificity: "특이도",
+  readerAccuracy: "Accuracy",
+  readerTime: "평균 판독시간",
+  readerWorkload: "평균 workload (0–100)",
 };
 
 /** The display label for a metric row in the active language. */

@@ -219,6 +219,15 @@ function TopicIcon({ id }: { id: string }) {
       </svg>
     );
   }
+  if (id === "reader-study") {
+    return (
+      <svg {...common} aria-hidden="true" style={iconStyle}>
+        <circle cx="8" cy="8" r="3" />
+        <circle cx="17" cy="8" r="3" />
+        <path d="M3 20c0-4 2-6 5-6s5 2 5 6M12 20c0-4 2-6 5-6s4 2 4 6" />
+      </svg>
+    );
+  }
   return null;
 }
 
