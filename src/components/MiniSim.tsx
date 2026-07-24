@@ -25,6 +25,7 @@ import ClassificationMetricSim from "./minisims/ClassificationMetricSim";
 import ReportMetricSim from "./minisims/ReportMetricSim";
 import VlmRankingSim from "./minisims/VlmRankingSim";
 import SynthesisMetricSim from "./minisims/SynthesisMetricSim";
+import RiskMetricSim from "../topics/risk-prediction/RiskMetricSim";
 
 export interface MiniSimProps {
   config: MiniSimConfig;
@@ -56,6 +57,7 @@ const WIDGETS: Record<string, ComponentType<WidgetProps>> = {
   "vlm-graded-order": VlmRankingSim,
   "vlm-embedding-angle": VlmRankingSim,
   "synth-feature-space": SynthesisMetricSim,
+  "risk-time-tradeoff": RiskMetricSim,
 };
 
 const containerStyle: CSSProperties = {

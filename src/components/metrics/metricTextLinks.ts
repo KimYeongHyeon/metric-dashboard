@@ -14,6 +14,14 @@
  * "Surface Dice" / "표면 Dice" over a bare "Dice".
  */
 const METRIC_TOKENS: { token: string; sectionIds: readonly string[] }[] = [
+  { token: "Integrated Brier score", sectionIds: ["integrated-brier-score"] },
+  { token: "time-dependent AUC", sectionIds: ["time-dependent-auc"] },
+  { token: "Calibration", sectionIds: ["calibration"] },
+  { token: "Brier score", sectionIds: ["brier-score"] },
+  { token: "Net Benefit", sectionIds: ["net-benefit"] },
+  { token: "net benefit", sectionIds: ["net-benefit"] },
+  { token: "C-index", sectionIds: ["c-index"] },
+  { token: "DCA", sectionIds: ["net-benefit"] },
   { token: "Generative Precision", sectionIds: ["generative-precision"] },
   { token: "Generative Recall", sectionIds: ["generative-recall"] },
   { token: "Clinical Acceptance", sectionIds: ["clinical-acceptance"] },
@@ -41,7 +49,7 @@ const METRIC_TOKENS: { token: string; sectionIds: readonly string[] }[] = [
   { token: "Precision", sectionIds: ["precision", "precision-recall-f1-fbeta"] },
   { token: "Recall", sectionIds: ["recall", "precision-recall-f1-fbeta"] },
   { token: "AUPRC", sectionIds: ["pr-auprc-ap"] },
-  { token: "AUROC", sectionIds: ["roc-auroc"] },
+  { token: "AUROC", sectionIds: ["roc-auroc", "auroc"] },
   { token: "F-beta", sectionIds: ["precision-recall-f1-fbeta"] },
   { token: "PPV", sectionIds: ["ppv-npv"] },
   { token: "NPV", sectionIds: ["ppv-npv"] },

@@ -13,6 +13,7 @@ describe("topicRegistry", () => {
       "detection",
       "regression",
       "report-generation",
+      "risk-prediction",
       "segmentation",
       "synthesis",
       "vlm",

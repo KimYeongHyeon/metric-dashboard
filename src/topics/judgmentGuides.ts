@@ -672,6 +672,104 @@ export const METRIC_JUDGMENT_GUIDES: Readonly<
       },
     },
   },
+  "risk-prediction": {
+    auroc: {
+      ko: {
+        trustWhen: "고정 horizon에서 event와 non-event의 순위 분리가 핵심일 때 유용하다.",
+        doubtWhen: "horizon 전 censoring 처리와 probability alignment를 직접 보여주지 않는다.",
+        tryThis: "같은 horizon의 Calibration·Brier score와 censoring 규칙을 함께 보고하라.",
+      },
+      en: {
+        trustWhen: "Informative when ranking event versus non-event cases at one horizon is the target.",
+        doubtWhen: "Blind to probability alignment and how censoring before the horizon was handled.",
+        tryThis: "Report horizon-matched Calibration, Brier score, and the censoring rule beside it.",
+      },
+    },
+    "c-index": {
+      ko: {
+        trustWhen: "event time의 상대적 순서를 전체 follow-up에서 비교할 때 유용하다.",
+        doubtWhen: "하나의 평균이 horizon별 변화와 probability scale을 숨길 수 있다.",
+        tryThis: "comparable-pair 정의를 명시하고 time-dependent AUC·Calibration을 함께 확인하라.",
+      },
+      en: {
+        trustWhen: "Informative when relative event-time ordering across follow-up is the target.",
+        doubtWhen: "One average can hide horizon-specific changes and the probability scale.",
+        tryThis: "State the comparable-pair rule and pair it with time-dependent AUC and Calibration.",
+      },
+    },
+    "time-dependent-auc": {
+      ko: {
+        trustWhen: "특정 시점의 discrimination이 follow-up에 따라 변하는지 볼 때 유용하다.",
+        doubtWhen: "estimator의 case/control·censoring 정의가 다르면 값의 의미도 달라진다.",
+        tryThis: "여러 horizon과 censoring estimator를 명시하고 Integrated Brier score를 함께 보라.",
+      },
+      en: {
+        trustWhen: "Informative when discrimination at named follow-up times may change.",
+        doubtWhen: "Its meaning shifts with the case-control and censoring estimator.",
+        tryThis: "Name several horizons and the estimator, then pair with Integrated Brier score.",
+      },
+    },
+    calibration: {
+      ko: {
+        trustWhen: "예측 확률이 실제 event 빈도와 맞는지 확인할 때 유용하다.",
+        doubtWhen: "pooled curve는 risk range와 subgroup별 mismatch를 가릴 수 있다.",
+        tryThis: "curve·slope/intercept·E/O ratio를 horizon과 subgroup별로 함께 확인하라.",
+      },
+      en: {
+        trustWhen: "Informative when predicted probabilities must align with observed event frequency.",
+        doubtWhen: "A pooled curve can hide risk-range and subgroup-specific mismatch.",
+        tryThis: "Inspect the curve, slope/intercept, and E/O ratio by horizon and subgroup.",
+      },
+    },
+    "brier-score": {
+      ko: {
+        trustWhen: "한 horizon의 patient-level probability error를 요약할 때 유용하다.",
+        doubtWhen: "event prevalence와 censoring 처리에 따라 scale과 기준이 달라진다.",
+        tryThis: "AUROC·Calibration과 함께 보고 error의 ranking·alignment 원인을 분리하라.",
+      },
+      en: {
+        trustWhen: "Informative when patient-level probability error at one horizon is the target.",
+        doubtWhen: "Its scale and reference depend on event prevalence and censoring handling.",
+        tryThis: "Pair it with AUROC and Calibration to separate ranking from alignment error.",
+      },
+    },
+    "integrated-brier-score": {
+      ko: {
+        trustWhen: "follow-up 구간 전반의 survival probability error를 요약할 때 유용하다.",
+        doubtWhen: "integration window·time prediction·IPCW estimator 차이가 값에 섞인다.",
+        tryThis: "integration interval과 censoring weight를 명시하고 시점별 curve도 제시하라.",
+      },
+      en: {
+        trustWhen: "Informative when survival-probability error across follow-up needs one summary.",
+        doubtWhen: "The integration window, time predictions, and IPCW estimator all affect the value.",
+        tryThis: "State the interval and censoring weights, and show time-specific curves beside it.",
+      },
+    },
+    "net-benefit": {
+      ko: {
+        trustWhen: "예측 risk가 실제 action threshold에서 순이득을 만드는지 볼 때 유용하다.",
+        doubtWhen: "threshold와 FP/FN 결과 가정이 현장 decision과 다르면 해석이 어긋난다.",
+        tryThis: "임상 threshold range와 treat-all·treat-none 전략을 함께 표시하라.",
+      },
+      en: {
+        trustWhen: "Informative when predicted risk drives a real action at explicit thresholds.",
+        doubtWhen: "Blind when threshold and FP/FN consequence assumptions do not match practice.",
+        tryThis: "Show the clinical threshold range with treat-all and treat-none strategies.",
+      },
+    },
+    "risk-governance": {
+      ko: {
+        trustWhen: "pooled metric 밖의 subgroup·reporting·bias·applicability를 점검할 때 유용하다.",
+        doubtWhen: "risk-group separation이나 checklist를 patient-level metric으로 오해하면 안 된다.",
+        tryThis: "metric set·subgroup breakdown·TRIPOD+AI·PROBAST+AI를 분리해 보고하라.",
+      },
+      en: {
+        trustWhen: "Informative when subgroup, reporting, bias, and applicability need review beyond pooled metrics.",
+        doubtWhen: "Risk-group separation and checklists are not patient-level performance metrics.",
+        tryThis: "Report the metric set, subgroup breakdown, TRIPOD+AI, and PROBAST+AI separately.",
+      },
+    },
+  },
   vlm: {
     "recall-at-k": {
       ko: {

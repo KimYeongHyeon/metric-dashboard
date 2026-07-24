@@ -33,6 +33,11 @@ import { VlmRankingBoard } from "../topics/vlm/VlmRankingBoard";
 import { vlmComparisonRows } from "../topics/vlm/comparisonRows";
 import { FeatureSpaceLegend, FeatureSpacePlot } from "../topics/synthesis/FeatureSpacePlot";
 import { synthesisComparisonRows } from "../components/metrics/synthesisComparisonRows";
+import {
+  RiskPredictionLegend,
+  RiskPredictionPlot,
+} from "../topics/risk-prediction/RiskPredictionPlot";
+import { riskComparisonRows } from "../topics/risk-prediction/comparisonRows";
 
 interface ScenariosViewProps {
   topic: Topic;
@@ -398,6 +403,20 @@ function ReportScenarioPreview({ scenario, lang }: { scenario: Scenario; lang: L
 
 function ScenarioPreview({ scenario, lang }: { scenario: Scenario; lang: Lang }) {
   const { state } = scenario;
+  if (state.riskPrediction) {
+    return (
+      <div style={segPreviewStyle}>
+        <RiskPredictionPlot state={state.riskPrediction} compact />
+        <RiskPredictionLegend />
+        <MetricTable
+          rows={riskComparisonRows(state.riskPrediction)}
+          showRelativeCue
+          showBars
+          compact
+        />
+      </div>
+    );
+  }
   if (state.synthesis) {
     return (
       <div className="synth-scenario-preview" style={segPreviewStyle}>

@@ -113,6 +113,7 @@ const CLASSIFICATION_REGRESSION_CREDIT = "리더: 전경민 · 보조: 조경현
 const REPORT_GENERATION_CREDIT = "리더: 고한빈";
 const SYNTHESIS_CREDIT = "리더: 한연규 · 보조: 김도예, 정윤성";
 const VLM_CREDIT = "리더: 민다빈";
+const RISK_PREDICTION_CREDIT = "Dayeon Lee · Juna Jung · Changi Kim";
 
 function topicCredit(topicId: string): string {
   if (topicId === "report-generation") {
@@ -123,6 +124,9 @@ function topicCredit(topicId: string): string {
   }
   if (topicId === "vlm") {
     return VLM_CREDIT;
+  }
+  if (topicId === "risk-prediction") {
+    return RISK_PREDICTION_CREDIT;
   }
   return topicId === "classification" || topicId === "regression" ? CLASSIFICATION_REGRESSION_CREDIT : CREDIT;
 }

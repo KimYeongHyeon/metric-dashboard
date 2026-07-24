@@ -76,6 +76,16 @@ import {
   SynthesisPrecisionFigure,
   SynthesisRecallFigure,
 } from "./SynthesisFigures";
+import {
+  RiskAurocFigure,
+  RiskBrierFigure,
+  RiskCalibrationFigure,
+  RiskCIndexFigure,
+  RiskDcaFigure,
+  RiskGuardrailFigure,
+  RiskIbsFigure,
+  RiskTimeAucFigure,
+} from "./RiskPredictionFigures";
 
 interface MetricFigureProps {
   /** Figure key from the contract; unknown/undefined renders nothing. */
@@ -140,6 +150,14 @@ const FIGURES: Record<string, ComponentType> = {
   "synth-kid": SynthesisKidFigure,
   "synth-precision": SynthesisPrecisionFigure,
   "synth-recall": SynthesisRecallFigure,
+  "risk-auroc": RiskAurocFigure,
+  "risk-c-index": RiskCIndexFigure,
+  "risk-time-auc": RiskTimeAucFigure,
+  "risk-calibration": RiskCalibrationFigure,
+  "risk-brier": RiskBrierFigure,
+  "risk-ibs": RiskIbsFigure,
+  "risk-dca": RiskDcaFigure,
+  "risk-guardrail": RiskGuardrailFigure,
 };
 
 const L = {

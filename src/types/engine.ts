@@ -83,6 +83,21 @@ export interface SynthesisComparisonState {
   k: number;
 }
 
+export interface RiskPredictionCase {
+  readonly id: string;
+  readonly eventTime: number;
+  readonly eventObserved: boolean;
+  readonly riskA: number;
+  readonly riskB?: number;
+  readonly subgroup?: string;
+}
+
+export interface RiskPredictionState {
+  readonly cases: readonly RiskPredictionCase[];
+  readonly horizon: number;
+  readonly threshold: number;
+}
+
 export interface EngineState {
   grid: Grid;
   gt: Shape[];
@@ -100,6 +115,7 @@ export interface EngineState {
   reportGeneration?: ReportComparisonState;
   vlmRetrieval?: VlmRetrievalState;
   synthesis?: SynthesisComparisonState;
+  riskPrediction?: RiskPredictionState;
   policy: DegeneratePolicy;
   nsdToleranceMm?: number;
 }
