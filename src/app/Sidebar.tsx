@@ -69,6 +69,10 @@ const brandSubStyle: React.CSSProperties = {
   color: "var(--text-quaternary)",
 };
 
+const wikiLinkWrapperStyle: React.CSSProperties = {
+  padding: "0 var(--space-3) var(--space-2)",
+};
+
 const groupsStyle: React.CSSProperties = {
   padding: "6px 12px",
 };
@@ -81,11 +85,17 @@ const groupStyle: React.CSSProperties = {
 
 const groupHeaderStyle: React.CSSProperties = {
   margin: 0,
+  display: "flex",
+  alignItems: "center",
+  gap: "8px",
   fontSize: "var(--text-xs)",
-  fontWeight: 600,
+  fontWeight: 700,
   lineHeight: 1,
-  color: "var(--text-quaternary)",
-  padding: "0 10px 8px",
+  color: "var(--text-secondary)",
+  background: "var(--bg-secondary)",
+  border: "1px solid var(--border-secondary)",
+  borderRadius: "var(--radius-md)",
+  padding: "8px 10px",
 };
 
 const listStyle: React.CSSProperties = {
@@ -167,7 +177,7 @@ const menuButtonStyle: React.CSSProperties = {
 
 const SIDEBAR_CSS = `
 .sidebar-menu-toggle { display:none; }
-.sidebar-groups { display:flex; flex-direction:column; gap:20px; overflow-y:auto; }
+.sidebar-groups { display:flex; flex-direction:column; gap:16px; overflow-y:auto; }
 @media (max-width:720px) {
   .sidebar-menu-toggle { display:inline-flex; }
   .sidebar-groups, .sidebar-credit { display:none; }
@@ -185,7 +195,48 @@ function topicsForGroup(topics: Topic[], group: TopicGroup): Topic[] {
   return topics.filter((t) => t.group === group);
 }
 
-function TopicIcon({ id }: { id: string }) {
+function GroupIcon({ group, size = 16 }: { group: TopicGroup; size?: number }) {
+  const common = {
+    width: size,
+    height: size,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 2,
+  } as const;
+  if (group === "generative") {
+    return (
+      <svg {...common} aria-hidden="true" style={iconStyle}>
+        <path d="m12 3 1.3 4.2 4.2 1.3-4.2 1.3L12 14l-1.3-4.2-4.2-1.3 4.2-1.3L12 3Z" />
+        <path d="m18.5 14 .7 2.3 2.3.7-2.3.7-.7 2.3-.7-2.3-2.3-.7 2.3-.7.7-2.3Z" />
+      </svg>
+    );
+  }
+  if (group === "language") {
+    return (
+      <svg {...common} aria-hidden="true" style={iconStyle}>
+        <path d="M4 5h16v11H9l-5 4V5Z" />
+        <path d="M8 9h8M8 12h5" />
+      </svg>
+    );
+  }
+  if (group === "clinical") {
+    return (
+      <svg {...common} aria-hidden="true" style={iconStyle}>
+        <path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.7A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z" />
+        <path d="M8 13h2l1-2 2 4 1-2h2" />
+      </svg>
+    );
+  }
+  return (
+    <svg {...common} aria-hidden="true" style={iconStyle}>
+      <path d="M3 3v18h18" />
+      <path d="m7 14 4-4 3 3 5-6" />
+    </svg>
+  );
+}
+
+function TopicIcon({ id, group }: { id: string; group: TopicGroup }) {
   const common = { width: 18, height: 18, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2 } as const;
   if (id === "segmentation") {
     return (
@@ -228,7 +279,7 @@ function TopicIcon({ id }: { id: string }) {
       </svg>
     );
   }
-  return null;
+  return <GroupIcon group={group} size={18} />;
 }
 
 export function Sidebar({ topics, activeId, onSelect, credit }: SidebarProps) {
@@ -286,6 +337,14 @@ export function Sidebar({ topics, activeId, onSelect, credit }: SidebarProps) {
           </svg>
         </button>
       </div>
+      <div style={wikiLinkWrapperStyle}>
+        <a
+          href={`${import.meta.env.BASE_URL}wiki.html`}
+          style={{ ...itemStyle(false, true), textDecoration: "none" }}
+        >
+          <span style={itemLabelStyle}>{t("wiki.nav")}</span>
+        </a>
+      </div>
       <div id="topic-menu" className="sidebar-groups" style={groupsStyle}>
         {GROUPS.map((group) => {
           const groupTopics = topicsForGroup(topics, group.id);
@@ -294,7 +353,10 @@ export function Sidebar({ topics, activeId, onSelect, credit }: SidebarProps) {
           }
           return (
             <section key={group.id} style={groupStyle}>
-              <h2 style={groupHeaderStyle}>{t(`group.${group.id}`) || group.label}</h2>
+              <h2 style={groupHeaderStyle}>
+                <GroupIcon group={group.id} />
+                {t(`group.${group.id}`) || group.label}
+              </h2>
               <ul style={listStyle}>
                 {groupTopics.map((topic) => {
                   const isAvailable = topic.status === "available";
@@ -313,7 +375,7 @@ export function Sidebar({ topics, activeId, onSelect, credit }: SidebarProps) {
                         style={itemStyle(isActive, isAvailable)}
                       >
                         <span style={itemLabelStyle}>
-                          <TopicIcon id={topic.id} />
+                          <TopicIcon id={topic.id} group={topic.group} />
                           <span>{title}</span>
                         </span>
                         {!isAvailable && <span style={soonTagStyle}>{t("soon")}</span>}

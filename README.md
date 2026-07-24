@@ -6,6 +6,15 @@ medical-imaging and machine-learning models** — and, more importantly, for lea
 
 🔗 **Live:** https://snubilab.github.io/metric-dashboard/
 
+## Agent Wiki
+
+- Raw Markdown: <https://snubilab.github.io/metric-dashboard/wiki.md>
+- Human mirror: <https://snubilab.github.io/metric-dashboard/wiki.html>
+
+Both files are generated from the bilingual topic registry with
+`npm run wiki:generate`. Do not edit `public/wiki.md` or `public/wiki.html`
+directly.
+
 ## The core idea
 
 Following the [Metrics Reloaded](https://www.nature.com/articles/s41592-023-02151-z)
