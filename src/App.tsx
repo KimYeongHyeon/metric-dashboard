@@ -114,7 +114,10 @@ const REPORT_GENERATION_CREDIT = "리더: 고한빈";
 const SYNTHESIS_CREDIT = "리더: 한연규 · 보조: 김도예, 정윤성";
 const VLM_CREDIT = "리더: 민다빈";
 
-function topicCredit(topicId: string): string {
+function topicCredit(topicId: string): string | undefined {
+  if (topicId === "reader-study") {
+    return undefined;
+  }
   if (topicId === "report-generation") {
     return REPORT_GENERATION_CREDIT;
   }

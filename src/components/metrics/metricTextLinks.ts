@@ -14,6 +14,12 @@
  * "Surface Dice" / "표면 Dice" over a bare "Dice".
  */
 const METRIC_TOKENS: { token: string; sectionIds: readonly string[] }[] = [
+  { token: "Automation-bias rate", sectionIds: ["automation-bias-rate"] },
+  { token: "Error-correction rate", sectionIds: ["error-correction-rate"] },
+  { token: "Reading Time", sectionIds: ["reading-time"] },
+  { token: "Reader–AI agreement", sectionIds: ["reader-ai-agreement"] },
+  { token: "Cohen’s κ", sectionIds: ["reader-ai-agreement"] },
+  { token: "NASA-TLX", sectionIds: ["subjective-workload"] },
   { token: "Generative Precision", sectionIds: ["generative-precision"] },
   { token: "Generative Recall", sectionIds: ["generative-recall"] },
   { token: "Clinical Acceptance", sectionIds: ["clinical-acceptance"] },
@@ -32,8 +38,8 @@ const METRIC_TOKENS: { token: string; sectionIds: readonly string[] }[] = [
   { token: "Recall@3", sectionIds: ["recall-at-k"] },
   { token: "Recall@1", sectionIds: ["recall-at-k"] },
   { token: "Confusion Matrix", sectionIds: ["confusion-matrix"] },
-  { token: "Specificity", sectionIds: ["sensitivity-specificity"] },
-  { token: "Sensitivity", sectionIds: ["sensitivity-specificity", "recall", "sensitivity"] },
+  { token: "Specificity", sectionIds: ["assisted-sensitivity-specificity", "sensitivity-specificity"] },
+  { token: "Sensitivity", sectionIds: ["assisted-sensitivity-specificity", "sensitivity-specificity", "recall", "sensitivity"] },
   { token: "Sens@Spec", sectionIds: ["fixed-operating-points"] },
   { token: "Spec@Sens", sectionIds: ["fixed-operating-points"] },
   { token: "partial AUC", sectionIds: ["fixed-operating-points"] },

@@ -33,6 +33,8 @@ import { VlmRankingBoard } from "../topics/vlm/VlmRankingBoard";
 import { vlmComparisonRows } from "../topics/vlm/comparisonRows";
 import { FeatureSpaceLegend, FeatureSpacePlot } from "../topics/synthesis/FeatureSpacePlot";
 import { synthesisComparisonRows } from "../components/metrics/synthesisComparisonRows";
+import ReaderStudyBoard from "../topics/reader-study/ReaderStudyBoard";
+import { readerStudyComparisonRows } from "../topics/reader-study/comparisonRows";
 
 interface ScenariosViewProps {
   topic: Topic;
@@ -64,6 +66,10 @@ const L = {
     candidateA: "Candidate A",
     candidateB: "Candidate B",
     reportPreviewLabel: "Report generation preview",
+    readerTruth: "정답",
+    readerAi: "AI 판정",
+    readerUnaided: "단독 판독",
+    readerAssisted: "AI 보조 판독",
   },
   en: {
     teachingPoint: "Teaching point",
@@ -90,6 +96,10 @@ const L = {
     candidateA: "Candidate A",
     candidateB: "Candidate B",
     reportPreviewLabel: "Report generation preview",
+    readerTruth: "Truth",
+    readerAi: "AI decision",
+    readerUnaided: "Unaided reading",
+    readerAssisted: "AI-assisted reading",
   },
 } as const;
 
@@ -396,8 +406,41 @@ function ReportScenarioPreview({ scenario, lang }: { scenario: Scenario; lang: L
   );
 }
 
+function ReaderStudyLegend({ lang }: { lang: Lang }) {
+  const t = L[lang];
+  return (
+    <div style={legendStyle}>
+      {[
+        [t.readerTruth, "var(--c-gt)", "var(--c-gt-text)"],
+        [t.readerAi, "var(--c-warn)", "var(--c-warn-text)"],
+        [t.readerUnaided, "var(--c-pred-a)", "var(--c-pred-a-text)"],
+        [t.readerAssisted, "var(--c-pred-b)", "var(--c-pred-b-text)"],
+      ].map(([label, mark, text]) => (
+        <span key={label} style={legendItemStyle}>
+          <span aria-hidden="true" data-swatch style={swatchStyle(mark)} />
+          <span style={nameStyle(text)}>{label}</span>
+        </span>
+      ))}
+    </div>
+  );
+}
+
 function ScenarioPreview({ scenario, lang }: { scenario: Scenario; lang: Lang }) {
   const { state } = scenario;
+  if (state.readerStudy) {
+    return (
+      <div style={segPreviewStyle}>
+        <ReaderStudyBoard state={state.readerStudy} compact />
+        <ReaderStudyLegend lang={lang} />
+        <MetricTable
+          rows={readerStudyComparisonRows(state.readerStudy)}
+          aLabel={L[lang].readerUnaided}
+          bLabel={L[lang].readerAssisted}
+          compact
+        />
+      </div>
+    );
+  }
   if (state.synthesis) {
     return (
       <div className="synth-scenario-preview" style={segPreviewStyle}>

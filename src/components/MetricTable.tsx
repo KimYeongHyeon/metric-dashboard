@@ -83,6 +83,9 @@ interface MetricTableProps {
    */
   showBars?: boolean;
   compact?: boolean;
+  /** Optional semantic column labels for non-prediction comparisons. */
+  aLabel?: string;
+  bLabel?: string;
 }
 
 /** Smallest denominator so an all-zero row doesn't divide by zero. */
@@ -342,6 +345,8 @@ export function MetricTable({
   showRelativeCue = false,
   showBars = false,
   compact = false,
+  aLabel,
+  bLabel,
 }: MetricTableProps) {
   const { lang } = useLang();
   const t = L[lang];
@@ -373,10 +378,10 @@ export function MetricTable({
               {t.metric}
             </th>
             <th className="metric-table-value" scope="col" style={valueHead("var(--c-pred-a-text)")}>
-              A
+              {aLabel ?? "A"}
             </th>
             <th className="metric-table-value" scope="col" style={valueHead("var(--c-pred-b-text)")}>
-              B
+              {bLabel ?? "B"}
             </th>
           </tr>
         </thead>
@@ -454,11 +459,11 @@ export function MetricTable({
       {!compact && <div style={legendStyle}>
         <span style={legendItemStyle}>
           <span aria-hidden="true" style={swatchStyle("var(--c-pred-a)")} />
-          {t.predictionA}
+          {aLabel ?? t.predictionA}
         </span>
         <span style={legendItemStyle}>
           <span aria-hidden="true" style={swatchStyle("var(--c-pred-b)")} />
-          {t.predictionB}
+          {bLabel ?? t.predictionB}
         </span>
         <span style={legendItemStyle}>
           <span aria-hidden="true" style={swatchStyle("var(--c-warn)")} />

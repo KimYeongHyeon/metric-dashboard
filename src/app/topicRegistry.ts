@@ -15,6 +15,7 @@ import detectionTopic from "../topics/detection";
 import reportGenerationTopic from "../topics/report-generation";
 import vlmTopic from "../topics/vlm";
 import synthesisTopic from "../topics/synthesis";
+import readerStudyTopic from "../topics/reader-study";
 import { GROUPS, GROUP_TOPIC_ORDER } from "./groups";
 
 /** Builds a coming-soon stub topic: id, group, and title only. */
@@ -25,7 +26,6 @@ function stub(id: string, group: TopicGroup, title: string): Topic {
 /** The coming-soon families not yet implemented, in no particular order. */
 const STUB_TOPICS: readonly Topic[] = [
   stub("risk-prediction", "clinical", "Risk Prediction"),
-  stub("reader-study", "clinical", "Reader Study"),
 ];
 
 /** Every topic the dashboard knows about (unordered). */
@@ -37,6 +37,7 @@ export const TOPICS: readonly Topic[] = [
   reportGenerationTopic,
   vlmTopic,
   synthesisTopic,
+  readerStudyTopic,
   ...STUB_TOPICS,
 ];
 

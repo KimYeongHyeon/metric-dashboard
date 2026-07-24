@@ -734,6 +734,92 @@ export const METRIC_JUDGMENT_GUIDES: Readonly<
       },
     },
   },
+  "reader-study": {
+    "assisted-sensitivity-specificity": {
+      ko: {
+        trustWhen: "사전 지정한 임계값에서 양성 누락과 음성 오판을 따로 비교할 때 유용하다.",
+        doubtWhen: "한 지표의 변화만 보면 다른 오류 방향과 판독 부담이 가려진다.",
+        tryThis: "두 지표와 판독시간을 함께 보고 reader·case 반복을 반영한 분석을 적용하라.",
+      },
+      en: {
+        trustWhen: "Informative when positive misses and negative-case errors must remain separate at a fixed threshold.",
+        doubtWhen: "Blind when one error direction hides the other direction or workflow burden.",
+        tryThis: "Report both endpoints with reading time and use an analysis that retains repeated readers and cases.",
+      },
+    },
+    "error-correction-rate": {
+      ko: {
+        trustWhen: "단독 판독 오답이 AI 보조 후 얼마나 회복되는지 추적할 때 유용하다.",
+        doubtWhen: "처음 정답이 새 오답으로 바뀐 증례는 분모와 분자에 들어가지 않는다.",
+        tryThis: "Automation-bias rate와 전환 count를 같은 표에 제시하라.",
+      },
+      en: {
+        trustWhen: "Informative when tracking how often unaided errors become correct after assistance.",
+        doubtWhen: "Blind to initially correct cases that become incorrect.",
+        tryThis: "Show the automation-bias rate and raw transition counts beside it.",
+      },
+    },
+    "automation-bias-rate": {
+      ko: {
+        trustWhen: "맞던 판단이 AI 제안 뒤 오답으로 바뀌는 reliance failure를 셀 때 유용하다.",
+        doubtWhen: "판단 변경 이유와 confidence를 기록하지 않으면 행동 경로를 설명하지 못한다.",
+        tryThis: "AI 정오별 acceptance와 disagreement 증례를 함께 검토하라.",
+      },
+      en: {
+        trustWhen: "Informative when counting initially correct decisions overturned after AI advice.",
+        doubtWhen: "Blind to the reason and confidence behind a decision change.",
+        tryThis: "Stratify acceptance by AI correctness and review disagreement cases.",
+      },
+    },
+    "reading-time": {
+      ko: {
+        trustWhen: "AI intervention이 증례당 판독 효율을 바꾸는지 볼 때 유용하다.",
+        doubtWhen: "UI latency, 학습 효과, 우편향 분포가 단순 평균을 흔들 수 있다.",
+        tryThis: "Paired plot과 log-scale mixed model을 확인하고 성능 endpoint를 함께 보라.",
+      },
+      en: {
+        trustWhen: "Informative when case-level workflow efficiency is a target outcome.",
+        doubtWhen: "Blind when interface latency, learning, or right-skewed times distort a simple mean.",
+        tryThis: "Inspect paired trajectories, consider a log-scale mixed model, and retain performance endpoints.",
+      },
+    },
+    "reader-ai-agreement": {
+      ko: {
+        trustWhen: "판독자와 AI 판단의 일치를 marginal prevalence까지 고려해 비교할 때 유용하다.",
+        doubtWhen: "두 판단이 같은 오답이어도 agreement는 올라간다.",
+        tryThis: "관측 일치율, κ, reference 기반 정확도, disagreement 사례를 함께 제시하라.",
+      },
+      en: {
+        trustWhen: "Informative when reader–AI matching should account for marginal prevalence.",
+        doubtWhen: "Blind when both agents agree on the same incorrect decision.",
+        tryThis: "Report observed agreement, κ, reference-based accuracy, and disagreement examples together.",
+      },
+    },
+    "mrmc-paired-effect": {
+      ko: {
+        trustWhen: "같은 reader와 case가 반복되는 paired condition effect를 추론할 때 필요하다.",
+        doubtWhen: "Reader 수가 적거나 case spectrum이 좁으면 모집단 일반화가 제한된다.",
+        tryThis: "Reader·case 수, 분산 구조, effect size, CI, multiplicity 계획을 명시하라.",
+      },
+      en: {
+        trustWhen: "Required when inferring paired condition effects with repeated readers and cases.",
+        doubtWhen: "Limited when reader sampling is small or the case spectrum is narrow.",
+        tryThis: "State reader and case counts, variance structure, effect size, interval, and multiplicity plan.",
+      },
+    },
+    "subjective-workload": {
+      ko: {
+        trustWhen: "진단 성능만으로 설명되지 않는 부담·신뢰·수용성을 측정할 때 유용하다.",
+        doubtWhen: "질문 문구와 scale anchor가 불명확하면 기관 간 비교가 흔들린다.",
+        tryThis: "문항과 anchor를 공개하고 ordinal 분포를 객관적 endpoint와 함께 보고하라.",
+      },
+      en: {
+        trustWhen: "Informative when burden, trust, or acceptance is not captured by diagnostic performance.",
+        doubtWhen: "Blind when questionnaire wording and scale anchors are not standardized.",
+        tryThis: "Publish items and anchors, then report ordinal distributions beside objective endpoints.",
+      },
+    },
+  },
 };
 
 export function metricJudgmentGuide(

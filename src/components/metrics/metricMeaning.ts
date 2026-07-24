@@ -179,6 +179,26 @@ const METRIC_MEANINGS: Record<string, Record<Lang, string>> = {
     ko: "reference sample 중 생성 지지집합이 덮는 비율",
     en: "Fraction of reference samples covered by generated support",
   },
+  readerSensitivity: {
+    ko: "실제 양성 증례 중 양성으로 판단한 비율",
+    en: "Fraction of positive cases read as positive",
+  },
+  readerSpecificity: {
+    ko: "실제 음성 증례 중 음성으로 판단한 비율",
+    en: "Fraction of negative cases read as negative",
+  },
+  readerAccuracy: {
+    ko: "전체 paired observation 중 정답과 일치한 비율",
+    en: "Fraction of paired observations matching the reference",
+  },
+  readerTime: {
+    ko: "판독자×증례 관측의 평균 판독시간",
+    en: "Mean reading time across reader-by-case observations",
+  },
+  readerWorkload: {
+    ko: "판독자×증례 관측의 평균 주관적 workload",
+    en: "Mean subjective workload across reader-by-case observations",
+  },
 };
 
 /**

@@ -25,6 +25,7 @@ import ClassificationMetricSim from "./minisims/ClassificationMetricSim";
 import ReportMetricSim from "./minisims/ReportMetricSim";
 import VlmRankingSim from "./minisims/VlmRankingSim";
 import SynthesisMetricSim from "./minisims/SynthesisMetricSim";
+import ReaderStudyMetricSim from "./minisims/ReaderStudyMetricSim";
 
 export interface MiniSimProps {
   config: MiniSimConfig;
@@ -56,6 +57,7 @@ const WIDGETS: Record<string, ComponentType<WidgetProps>> = {
   "vlm-graded-order": VlmRankingSim,
   "vlm-embedding-angle": VlmRankingSim,
   "synth-feature-space": SynthesisMetricSim,
+  "reader-study-paired": ReaderStudyMetricSim,
 };
 
 const containerStyle: CSSProperties = {

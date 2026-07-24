@@ -83,6 +83,23 @@ export interface SynthesisComparisonState {
   k: number;
 }
 
+export interface ReaderStudyReading {
+  readerId: string;
+  caseId: string;
+  actual: BinaryClass;
+  ai: BinaryClass;
+  unaided: BinaryClass;
+  assisted: BinaryClass;
+  unaidedTimeSec: number;
+  assistedTimeSec: number;
+  unaidedWorkload: number;
+  assistedWorkload: number;
+}
+
+export interface ReaderStudyState {
+  readings: ReaderStudyReading[];
+}
+
 export interface EngineState {
   grid: Grid;
   gt: Shape[];
@@ -100,6 +117,7 @@ export interface EngineState {
   reportGeneration?: ReportComparisonState;
   vlmRetrieval?: VlmRetrievalState;
   synthesis?: SynthesisComparisonState;
+  readerStudy?: ReaderStudyState;
   policy: DegeneratePolicy;
   nsdToleranceMm?: number;
 }
