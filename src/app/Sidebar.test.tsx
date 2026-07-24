@@ -10,6 +10,10 @@ const topics: Topic[] = [
   { id: "segmentation", group: "discriminative", title: "Image Segmentation", status: "available" },
   { id: "classification", group: "discriminative", title: "Image Classification", status: "coming-soon" },
   { id: "synthesis", group: "generative", title: "Image Synthesis", status: "coming-soon" },
+  { id: "report-generation", group: "language", title: "LLM — Report Generation", status: "available" },
+  { id: "vlm", group: "language", title: "VLM", status: "coming-soon" },
+  { id: "risk-prediction", group: "clinical", title: "Risk Prediction", status: "coming-soon" },
+  { id: "reader-study", group: "clinical", title: "Reader Study", status: "coming-soon" },
 ];
 
 /** Render a node in a deterministic English language context. */
@@ -18,6 +22,15 @@ function renderEn(node: ReactElement) {
 }
 
 describe("Sidebar", () => {
+  it("links to the static Wiki", () => {
+    renderEn(<Sidebar topics={topics} activeId="segmentation" onSelect={() => {}} />);
+
+    expect(screen.getByRole("link", { name: "Wiki" })).toHaveAttribute(
+      "href",
+      "/wiki.html",
+    );
+  });
+
   it("renders group headers and topic titles", () => {
     renderEn(<Sidebar topics={topics} activeId="segmentation" onSelect={() => {}} />);
 
@@ -26,6 +39,25 @@ describe("Sidebar", () => {
     expect(screen.getByText("Image Segmentation")).toBeInTheDocument();
     expect(screen.getByText("Image Classification")).toBeInTheDocument();
     expect(screen.getByText("Image Synthesis")).toBeInTheDocument();
+  });
+
+  it("shows an icon for every group and topic", () => {
+    const { container } = renderEn(
+      <Sidebar topics={topics} activeId="segmentation" onSelect={() => {}} />,
+    );
+
+    expect(container.querySelectorAll("section > h2 svg")).toHaveLength(4);
+    for (const name of [
+      "Image Segmentation",
+      "Image Classification",
+      "Image Synthesis",
+      "LLM — Report Generation",
+      "VLM",
+      "Risk Prediction",
+      "Reader Study",
+    ]) {
+      expect(screen.getByText(name).closest("button")?.querySelector("svg")).not.toBeNull();
+    }
   });
 
   it("disables coming-soon topics", () => {

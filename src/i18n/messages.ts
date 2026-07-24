@@ -24,6 +24,9 @@ const en: Messages = {
   "tab.playground": "Playground",
   "tab.scenarios": "Scenarios",
 
+  // Static agent Wiki
+  "wiki.nav": "Wiki",
+
   // Sidebar group headers
   "group.discriminative": "Discriminative",
   "group.generative": "Generative",
@@ -55,6 +58,9 @@ const ko: Messages = {
   "tab.learn": "학습",
   "tab.playground": "플레이그라운드",
   "tab.scenarios": "시나리오",
+
+  // Static agent Wiki
+  "wiki.nav": "Wiki",
 
   // Sidebar group headers
   "group.discriminative": "판별",
