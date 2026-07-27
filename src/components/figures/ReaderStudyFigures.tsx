@@ -45,22 +45,22 @@ const FIGURE_CSS = `
     max-height: 234px !important;
   }
   .reader-metric-figure .title {
-    font-size: 24px;
+    font-size: 20px;
   }
   .reader-metric-figure .subtitle {
-    font-size: 20px;
+    font-size: 14px;
   }
   .reader-metric-figure .axis {
-    font-size: 22px;
+    font-size: 16px;
   }
   .reader-metric-figure .label {
-    font-size: 24px;
+    font-size: 18px;
   }
   .reader-metric-figure .value {
-    font-size: 24px;
+    font-size: 18px;
   }
   .reader-metric-figure .legend {
-    font-size: 20px;
+    font-size: 14px;
   }
 }
 `;
@@ -198,8 +198,9 @@ function ReaderTransitionFigure({ kind }: { kind: "correction" | "automation-bia
       <text className="title" x="20" y="27">{title}</text>
       <text className="subtitle" x="20" y="50">{subtitle}</text>
       <text className="label" x="20" y="104">{row.label}</text>
-      <text className="subtitle" x="20" y="124">{row.detail}</text>
+      <text className="subtitle transition-detail" x="20" y="135">{row.detail}</text>
       <rect
+        className="transition-bar"
         x="250"
         y="91"
         width={xRatio(row.value, 250, 310) - 250}
@@ -345,7 +346,7 @@ export function ReaderAgreementFigure() {
       <text className="legend" x="354" y="271" fill="var(--c-warn-text)">
         {lang === "ko" ? "불일치" : "Disagreement"}
       </text>
-      <text className="value" x="610" y="271" textAnchor="end">
+      <text className="value" x="610" y="294" textAnchor="end">
         pₒ={metrics.observedAgreement.toFixed(2)} · κ={metrics.cohenKappa.toFixed(2)}
       </text>
     </FigureShell>
@@ -392,7 +393,7 @@ export function ReaderMrmcFigure() {
           })}
         </g>
       ))}
-      <path d="M135 108 H150 V238 H135" fill="none" stroke="var(--c-pred-a)" strokeWidth="3" />
+      <path d="M158 108 H172 V238 H158" fill="none" stroke="var(--c-pred-a)" strokeWidth="3" />
       <text className="legend" x="20" y="180" fill="var(--c-pred-a-text)">
         {lang === "ko" ? "Reader 분산" : "Reader variance"}
       </text>
